@@ -1,43 +1,65 @@
 # Interview Scheduler
 
-## Setup
+A complete personal interview planner built with React and Vite. It runs without a backend and starts with an empty schedule.
 
-Install dependencies with `npm install`.
+## Run locally
 
-Use npm 8.3 or newer so the `node-forge` override is applied. The legacy
-development tooling (including `node-sass` 4) is tested with Node 14.21.3 and
-npm 8.19.4; Node 14 is end-of-life and is only a compatibility baseline, not
-a production recommendation.
-
-For a reproducible install and the targeted dependency security check:
+Use Node 26 (verified with 26.13.0) and npm 10 or later. The declared engine range also supports Node 22.22.2+ and 24.15+ within those major versions.
 
 ```sh
-npm ci --legacy-peer-deps
-npm run test:security
-```
-
-The override pins the development server's transitive `node-forge` dependency
-to 1.4.3 for [GHSA-6qrw-m8cv-hcxf](https://github.com/advisories/GHSA-6qrw-m8cv-hcxf).
-The security check scans the lockfile and the copy loaded by `selfsigned`,
-generates and verifies a development certificate, and checks that RSA signature
-verification rejects a non-canonical DigestInfo. It also checks rejection of
-Ed25519 signatures with a small-order identity key. This targeted fix does not
-resolve other legacy-tooling advisories.
-
-## Running Webpack Development Server
-
-```sh
+npm ci
 npm start
 ```
 
-## Running Jest Test Framework
+Open the localhost URL printed by Vite. The server binds to 127.0.0.1 by default.
+
+## Use the planner
+
+- Navigate weeks and choose any day, Monday through Sunday.
+- Book a one-hour interview at 9, 10, or 11 AM, or 1, 2, 3, or 4 PM.
+- Enter the student and interviewer names, plus optional notes. Names are limited to 80 characters and notes to 1,000.
+- Edit an appointment, discard unsaved edits, or cancel with a confirmation step.
+- See per-day availability and the week's booking total update immediately.
+- Export all appointments to a JSON backup. Import validates the file and asks before replacing the current schedule.
+- Use keyboard controls, responsive phone/desktop layouts, and live status/error messages.
+
+Dates and times follow the device's local time zone; there is no time-zone conversion. A slot can contain one interview. Availability is based on this local planner, not anyone else's calendar.
+
+## Storage and backups
+
+Appointments persist in localStorage and synchronize between tabs on the same browser origin. They are not sent to a server. The origin includes the port, so development, preview, and deployment can each have separate schedules.
+
+This is a personal planner: it does not provide shared multi-user scheduling, authentication, automatic cloud backup, or conflict resolution for simultaneous edits. Clearing site data removes local appointments. Export backups regularly; import replaces the full schedule after confirmation. Imported backups are limited to 2 MB and 10,000 valid appointments. Malformed storage or failed writes show a message; changes remain available in memory for the current visit and can be exported.
+
+## Verify
 
 ```sh
 npm test
+npm run test:security
+npm audit
+npx playwright install chromium
+npm run test:e2e
+npm run build-storybook
 ```
 
-## Running Storybook Visual Testbed
+The 15 unit/interaction tests cover buttons, keyboard day selection, availability labels, booking/reloading, validation, editing/cancelling, day/week isolation, backup confirmation, invalid/oversized backups, and storage failures. Playwright checks the built app on desktop and mobile, including two tabs, export/import, and reload persistence. Screenshots are saved to test-results. GitHub Actions runs verification on pushes and pull requests.
+
+## Component previews
 
 ```sh
 npm run storybook
+npm run build-storybook
 ```
+
+Storybook contains working previews of buttons, day selection, an interactive booking flow, and a sample booked card. The static output goes to storybook-static. Sample names in the component previews are illustrative; the actual app begins empty.
+
+## Production build
+
+```sh
+npm run build
+npm run preview
+```
+
+Serve dist over HTTP(S) with any static host. The relative asset base supports hosting under a subdirectory. No backend deployment, accounts, external API, or secrets are required.
+
+The former Create React App, legacy Storybook, and native node-sass dependencies have been replaced. The lockfile no longer includes selfsigned or node-forge. The security check guards against reintroducing the retired tool chain. A scoped glob override updates Storybook's docgen tooling to a patched release; verify the Storybook build when changing it.
