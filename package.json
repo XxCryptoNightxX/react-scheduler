@@ -15,7 +15,8 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "storybook": "start-storybook -p 9009 -s public --ci",
-    "build-storybook": "build-storybook -s public"
+    "build-storybook": "build-storybook -s public",
+    "test:security": "node scripts/check-node-forge.js"
   },
   "browserslist": {
     "production": [
@@ -47,5 +48,11 @@
       "<rootDir>/node_modules/",
       "<rootDir>/.git/"
     ]
+  },
+  "engines": {
+    "npm": ">=8.3.0"
+  },
+  "overrides": {
+    "node-forge": "1.4.3"
   }
 }
