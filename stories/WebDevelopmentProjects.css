@@ -1,0 +1,30 @@
+.course-catalog {
+  max-width: 970px;
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 72px);
+  color: #182332;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+.course-catalog h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+.course-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.course-project {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 22px;
+  border: 1px solid #d1deec;
+  border-radius: 14px;
+  background: #f7faff;
+}
+.course-project h2 { margin: 0; }
+.course-project p { color: #354960; margin: 8px 0 20px; }
+.course-project-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.course-project-links a { padding: 7px 12px; border: 1px solid #315a93; border-radius: 7px; color: #254779; font-weight: 600; }
+.course-project-links a:first-child { background: #254779; color: white; }
+.course-project-links a:focus-visible { outline: 3px solid #815d04; outline-offset: 3px; }
