@@ -39,7 +39,7 @@
     "@testing-library/jest-dom": "^4.0.0",
     "@testing-library/react": "^8.0.7",
     "babel-loader": "^8.0.5",
-    "node-sass": "^4.14.1",
+    "sass": "1.109.0",
     "storybook-dark-mode": "^1.0.3"
   },
   "jest": {
@@ -47,5 +47,11 @@
       "<rootDir>/node_modules/",
       "<rootDir>/.git/"
     ]
+  },
+  "overrides": {
+    "fsevents@1": "1.2.13",
+    "react-scripts": {
+      "sass-loader": "7.3.1"
+    }
   }
 }
