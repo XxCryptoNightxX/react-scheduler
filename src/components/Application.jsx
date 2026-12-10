@@ -8,6 +8,8 @@ import {
   TIMES,
   EMPTY_SCHEDULE,
   dateKey,
+  parseDate,
+  formatTime,
   addDays,
   startOfWeek,
   countForDate,
@@ -44,18 +46,45 @@ export default function Application() {
   const selectedDate = addDays(week, Math.max(0, selectedIndex));
   const booked = countForDate(schedule.appointments, selected);
   const totalWeek = days.reduce((sum, day) => sum + (TIMES.length - day.spots), 0);
+  function showDate(value) {
+    const date = parseDate(value);
+    if (!date) return;
+    setWeek(startOfWeek(date));
+    setSelected(value);
+    setNotice('');
+  }
   function moveWeek(offset) {
     const next = addDays(week, offset * 7);
     setWeek(next);
     setSelected(dateKey(addDays(next, Math.max(0, selectedIndex))));
     setNotice('');
   }
-  function save(time, booking) {
-    update((previous) => ({
-      version: 1,
-      appointments: { ...previous.appointments, [slotKey(selected, time)]: booking },
-    }));
-    setNotice(`Appointment saved for ${booking.student}.`);
+  function save(time, booking, date = selected, newTime = time, original) {
+    const source = slotKey(selected, time);
+    const destination = slotKey(date, newTime);
+    let error = '';
+    update((previous) => {
+      const current = previous.appointments[source];
+      if (current !== original && (!current || !original ||
+        ['student', 'interviewer', 'notes'].some((field) => current[field] !== original[field]))) {
+        error = 'This slot changed while you were editing. Close the form and check the schedule.';
+        return previous;
+      }
+      if (source !== destination && previous.appointments[destination]) {
+        error = 'That time is already booked. Choose another time.';
+        return previous;
+      }
+      const appointments = { ...previous.appointments, [destination]: booking };
+      if (source !== destination) delete appointments[source];
+      return { version: 1, appointments };
+    });
+    if (error) return error;
+    if (source !== destination) {
+      showDate(date);
+      setNotice(`Moved ${booking.student} to ${formatTime(newTime)}.`);
+    } else {
+      setNotice(`Appointment saved for ${booking.student}.`);
+    }
   }
   function cancel(time) {
     update((previous) => {
@@ -172,6 +201,22 @@ export default function Application() {
             />
           </div>
         </div>
+        <div className="schedule-tools">
+          <label className="date-jump">
+            Go to date
+            <input type="date" min="1900-01-01" max="9999-12-31" value={selected}
+              onChange={(event) => showDate(event.target.value)} />
+          </label>
+          <details className="scheduler-guide">
+            <summary>How to use the scheduler</summary>
+            <ol>
+              <li>Pick a day from the week or use Go to date.</li>
+              <li>Choose an available slot, enter both names and save.</li>
+              <li>Open Edit appointment to update the details or select a different date and time.</li>
+              <li>Export a backup to keep a copy of the schedule saved in this browser.</li>
+            </ol>
+          </details>
+        </div>
         {(warning || importError) && (
           <p role="alert" className="storage-warning">
             {importError || warning}
@@ -225,8 +270,10 @@ export default function Application() {
               <Appointment
                 key={time}
                 time={time}
+                date={selected}
+                isTimeBooked={(date, time) => Boolean(schedule.appointments[slotKey(date, time)])}
                 booking={schedule.appointments[slotKey(selected, time)]}
-                onSave={(booking) => save(time, booking)}
+                onSave={(booking, date, newTime, original) => save(time, booking, date, newTime, original)}
                 onDelete={() => cancel(time)}
               />
             ))}

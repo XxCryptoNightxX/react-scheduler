@@ -15,13 +15,14 @@ Open the localhost URL printed by Vite. The server binds to 127.0.0.1 by default
 
 ## Use the planner
 
-- Navigate weeks and choose any day, Monday through Sunday.
+- Navigate weeks and choose any day, Monday through Sunday. Use **Go to date** to jump directly to a different week.
 - Book a one-hour interview at 9, 10, or 11 AM, or 1, 2, 3, or 4 PM.
 - Enter the student and interviewer names, plus optional notes. Names are limited to 80 characters and notes to 1,000.
-- Edit an appointment, discard unsaved edits, or cancel with a confirmation step.
+- Edit an appointment to change its details or move it to another available date and time. Use **Discard changes** to exit the form or **Cancel appointment** to free the slot after confirmation.
 - See per-day availability and the week's booking total update immediately.
 - Export all appointments to a JSON backup. Import validates the file and asks before replacing the current schedule.
 - Use keyboard controls, responsive phone/desktop layouts, and live status/error messages.
+- Open **How to use the scheduler** above the daily schedule for the in-app guide.
 
 Dates and times follow the device's local time zone; there is no time-zone conversion. A slot can contain one interview. Availability is based on this local planner, not anyone else's calendar.
 

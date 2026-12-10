@@ -59,3 +59,37 @@ test('books, edits, reloads, cancels, and restores a backup', async ({ page }, t
   });
   expect(errors).toEqual([]);
 });
+
+test('jumps to a date and moves an appointment without taking a booked slot', async ({ page }) => {
+  await page.goto('/');
+  await page.getByText('How to use the scheduler').click();
+  await expect(page.getByText('Pick a day from the week or use Go to date.')).toBeVisible();
+  await page.getByLabel('Go to date').fill('2031-05-12');
+
+  const originalSlot = page.getByRole('article', { name: 'Appointment at 9:00 AM' });
+  await originalSlot.getByRole('button', { name: /Book an interview/ }).click();
+  await page.getByLabel('Student name').fill('Moving Interview');
+  await page.getByLabel('Interviewer', { exact: true }).fill('Morgan Example');
+  await page.getByRole('button', { name: 'Save appointment' }).click();
+  await page.getByLabel('Go to date').fill('2031-05-20');
+  await originalSlot.getByRole('button', { name: /Book an interview/ }).click();
+  await page.getByLabel('Student name').fill('Existing Interview');
+  await page.getByLabel('Interviewer', { exact: true }).fill('Morgan Example');
+  await page.getByRole('button', { name: 'Save appointment' }).click();
+
+  await page.getByLabel('Go to date').fill('2031-05-12');
+  await originalSlot.getByRole('button', { name: 'Edit appointment' }).click();
+  await page.getByLabel('Appointment date').fill('2031-05-20');
+  await expect(page.getByRole('option', { name: '9:00 AM · booked' })).toBeDisabled();
+  await page.getByLabel('Appointment time').selectOption('10:00');
+  await page.getByRole('button', { name: 'Save appointment' }).click();
+  await expect(page.getByLabel('Go to date')).toHaveValue('2031-05-20');
+  const newSlot = page.getByRole('article', { name: 'Appointment at 10:00 AM' });
+  await expect(newSlot.getByRole('heading', { name: 'Moving Interview' })).toBeVisible();
+  await expect(originalSlot.getByRole('heading', { name: 'Existing Interview' })).toBeVisible();
+  await page.reload();
+  await page.getByLabel('Go to date').fill('2031-05-20');
+  await expect(newSlot.getByRole('heading', { name: 'Moving Interview' })).toBeVisible();
+  await page.getByLabel('Go to date').fill('2031-05-12');
+  await expect(originalSlot.getByRole('button', { name: /Book an interview/ })).toBeVisible();
+});

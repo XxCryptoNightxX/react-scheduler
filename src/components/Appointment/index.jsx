@@ -1,9 +1,11 @@
 import React, { useId, useState } from 'react';
 import Button from '../Button.jsx';
-import { formatTime } from '../../model.js';
+import { TIMES, formatTime, parseDate } from '../../model.js';
 
 export default function Appointment({
   time = '09:00',
+  date,
+  isTimeBooked = () => false,
   booking,
   onSave = () => {},
   onDelete = () => {},
@@ -12,9 +14,13 @@ export default function Appointment({
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [draft, setDraft] = useState({ student: '', interviewer: '', notes: '' });
+  const [original, setOriginal] = useState();
+  const [destination, setDestination] = useState({ date, time });
   const [error, setError] = useState('');
   function edit() {
     setDraft(booking || { student: '', interviewer: '', notes: '' });
+    setOriginal(booking);
+    setDestination({ date, time });
     setError('');
     setEditing(true);
   }
@@ -29,7 +35,15 @@ export default function Appointment({
       setError('Enter a student name and an interviewer.');
       return;
     }
-    onSave(next);
+    if (date && (!parseDate(destination.date) || !TIMES.includes(destination.time))) {
+      setError('Choose a valid appointment date and time.');
+      return;
+    }
+    const saveError = onSave(next, destination.date, destination.time, original);
+    if (saveError) {
+      setError(saveError);
+      return;
+    }
     setEditing(false);
     setError('');
   }
@@ -47,9 +61,31 @@ export default function Appointment({
           aria-label={`Book ${formatTime(time)}`}
         >
           <div className="form-heading">
-            <h3>{booking ? 'Edit appointment' : 'A good conversation starts here.'}</h3>
+            <h3>{original ? 'Edit appointment' : 'Book an interview'}</h3>
             <span>60 MINUTES</span>
           </div>
+          {original && date && (
+            <div className="form-fields destination-fields">
+              <label>
+                Appointment date
+                <input type="date" min="1900-01-01" max="9999-12-31" value={destination.date}
+                  onChange={(event) => setDestination({ ...destination, date: event.target.value })} />
+              </label>
+              <label>
+                Appointment time
+                <select value={destination.time}
+                  onChange={(event) => setDestination({ ...destination, time: event.target.value })}>
+                  {TIMES.map((slot) => {
+                    const occupied = (destination.date !== date || slot !== time) &&
+                      isTimeBooked(destination.date, slot);
+                    return <option key={slot} value={slot} disabled={occupied}>
+                      {formatTime(slot)}{occupied ? ' · booked' : ''}
+                    </option>;
+                  })}
+                </select>
+              </label>
+            </div>
+          )}
           <div className="form-fields">
             <label htmlFor={`${id}-student`}>
               Student name

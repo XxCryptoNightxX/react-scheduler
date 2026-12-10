@@ -773,3 +773,36 @@ p {
     gap: 7px;
   }
 }
+.schedule-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 28px;
+  margin-bottom: 25px;
+}
+.date-jump {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 650;
+}
+.date-jump input,
+.appointment-form select {
+  border: 1px solid #98a4a4;
+  border-radius: 6px;
+  background: white;
+  color: #182427;
+  padding: 8px 10px;
+  min-height: 40px;
+  max-width: 100%;
+  font: inherit;
+}
+.scheduler-guide { flex: 1 1 230px; }
+.scheduler-guide summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 8px 0;
+}
+.scheduler-guide ol { margin: 6px 0 0; padding-left: 22px; line-height: 1.55; }
+.appointment-form .destination-fields select { display: block; width: 100%; margin-top: 6px; }

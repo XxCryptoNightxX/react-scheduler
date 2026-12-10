@@ -38,6 +38,7 @@ export default function usePersistentState(key, initialValue, validate) {
   function update(valueOrUpdater) {
     const value =
       typeof valueOrUpdater === 'function' ? valueOrUpdater(current.current) : valueOrUpdater;
+    if (Object.is(value, current.current)) return;
     let warning = '';
     try {
       localStorage.setItem(key, JSON.stringify(value));
