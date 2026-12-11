@@ -19,7 +19,10 @@ export default defineMain({
     {
       order: [
         'Projects', ['Catalog', 'Interview Scheduler', 'Quote Generator', 'TinyApp', 'Tweeter', 'Jungle Rails', 'LightBnB', 'Course Resources'],
-        'Scheduler components', ['Button', 'Day List Item', 'Week Navigation', 'Appointment'],
+        'Components', [
+          'Interview Scheduler', ['Button', 'Day List Item', 'Week Navigation', 'Appointment'],
+          'Quote Generator', 'TinyApp', 'Tweeter', 'Jungle Rails', 'LightBnB',
+        ],
       ],
     },
   ],

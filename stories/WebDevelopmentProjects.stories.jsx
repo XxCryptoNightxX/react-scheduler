@@ -9,6 +9,7 @@ const projects = [
     description: 'Book or move an interview and track availability across the week.',
     port: 3002,
     repository: 'react-scheduler',
+    firstComponent: 'scheduler-button--base',
   },
   {
     id: 'quote-generator',
@@ -16,6 +17,7 @@ const projects = [
     description: 'Discover quotes, copy them, or save a collection of favorites.',
     port: 3000,
     repository: 'quote-generator',
+    firstComponent: 'components-quote-generator--featured-quote',
   },
   {
     id: 'tiny-app',
@@ -23,6 +25,7 @@ const projects = [
     description: 'Shorten a URL, update its destination, and count visits from your dashboard.',
     port: 3003,
     repository: 'tinyapp',
+    firstComponent: 'components-tinyapp--sign-in',
   },
   {
     id: 'tweeter',
@@ -30,6 +33,7 @@ const projects = [
     description: 'Publish short posts with a saved profile and see them appear instantly.',
     port: 3004,
     repository: 'tweeter',
+    firstComponent: 'components-tweeter--compose-post',
   },
   {
     id: 'jungle-rails',
@@ -38,6 +42,7 @@ const projects = [
     port: 3005,
     repository: 'jungle-rails',
     branch: 'finish/jungle',
+    firstComponent: 'components-jungle-rails--category-filter',
   },
   {
     id: 'light-bnb',
@@ -45,6 +50,7 @@ const projects = [
     description: 'Find or host a rental, book a stay, and review it after checkout.',
     port: 3007,
     repository: 'LightBnB_WebApp',
+    firstComponent: 'components-lightbnb--search-filters',
   },
 ];
 
@@ -77,7 +83,7 @@ export const Catalog = () => (
 );
 
 function ProjectGuide({ id }) {
-  const { name, port, repository, branch = 'master' } = projects.find((project) => project.id === id);
+  const { name, port, repository, firstComponent, branch = 'master' } = projects.find((project) => project.id === id);
   const source = 'https://github.com/XxCryptoNightxX/' + repository + '/blob/' + branch + '/README.md';
   const raw = 'https://raw.githubusercontent.com/XxCryptoNightxX/' + repository + '/refs/heads/' + branch + '/README.md';
   return (
@@ -88,6 +94,7 @@ function ProjectGuide({ id }) {
           aria-label={'Open ' + name + ' demo'}>Open demo on the NUC</a>
         <a href={source} target="_blank" rel="noreferrer"
           aria-label={'Read the ' + name + ' build guide on GitHub'}>Open README on GitHub</a>
+        <a href={'./?path=/story/' + firstComponent} target="_top">Explore components</a>
       </div>
       <GitHubReadme key={raw} name={name} source={source} raw={raw} />
     </main>
@@ -105,7 +112,7 @@ export const LightBnb = {
   parameters: {
     design: {
       type: 'image',
-      url: 'https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/f95b4dfdb51e4b2a185f0485664d111e3a7c255b/docs/lightbnb-preview.png',
+      url: 'https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/0f0d5df2279cf7cc72b80aff8e7b38de0462e63a/docs/lightbnb-preview.png',
     },
   },
 };

@@ -64,9 +64,11 @@ The static output goes to `storybook-static`. Storybook 11 uses a web approximat
 
 Open **Projects → Catalog** to see all six apps. A project page links to the NUC demo and renders the current README from GitHub each time you open the story. The GitHub link also opens the original file. **Course Resources** links to the recovered curriculum, instructor notes, and personal bootcamp notes.
 
+Open **Components** for individual buttons, forms, cards, and workflow states grouped by project. The Scheduler stories render its React components directly. The other project stories use isolated examples with sample data and link to the corresponding application code. Use **Explore components** on a project page to jump into its first example.
+
 ### Storybook add-ons
 
-- Open **Scheduler components → Button → Docs** for the component’s prop reference.
+- Open **Components → Interview Scheduler → Button → Docs** for the component’s prop reference.
 - Use **Accessibility** to inspect findings, **Interactions** to replay story actions, and **Tests** in the development sidebar to run browser story tests. The repository’s default accessibility mode reports findings for review.
 - Use the **Themes** toolbar to switch between Standard and High contrast for the course pages. View LightBnB’s reference screenshot in **Design**.
 - Links and Onboarding are configured in [Storybook’s main config](.storybook/main.js). The development server also exposes its Storybook MCP endpoint at `/mcp`.

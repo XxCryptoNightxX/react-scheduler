@@ -3,7 +3,7 @@ import DayListItem from '../src/components/DayListItem.jsx';
 
 export default {
   id: 'scheduler-day-list-item',
-  title: 'Scheduler components/Day List Item',
+  title: 'Components/Interview Scheduler/Day List Item',
   component: DayListItem,
   args: { name: 'Monday', dateNumber: 16, spots: 5 },
   decorators: [

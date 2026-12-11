@@ -24,6 +24,16 @@ test('opens the story navigation', async ({ page, isMobile }) => {
   ]);
   expect(published.map((entry) => entry.title)).not.toContain('React/Projects');
   expect(published.map((entry) => entry.title)).not.toContain('Scheduler/Components');
+  const componentGroups = published
+    .filter((entry) => entry.type === 'story' && entry.title.startsWith('Components/'))
+    .reduce((grouped, entry) => {
+      const project = entry.title.split('/')[1];
+      grouped[project] = (grouped[project] || 0) + 1;
+      return grouped;
+    }, {});
+  expect(componentGroups).toEqual({
+    'Interview Scheduler': 16, 'Quote Generator': 6, TinyApp: 6, Tweeter: 5, 'Jungle Rails': 6, LightBnB: 7,
+  });
   await page.goto(`${storybook}/?path=/story/scheduler-button--base`);
   if (isMobile) await page.getByRole('button', { name: 'Open navigation menu' }).click();
   await expect(page.getByText('Day List Item', { exact: true })).toBeVisible();
@@ -87,6 +97,8 @@ test('opens each project from one catalog and loads the full current README', as
   await expect(canvas.getByRole('link', { name: 'Open LightBnB demo' })).toHaveAttribute('href', 'http://127.0.0.1:3007/');
   await expect(canvas.getByRole('link', { name: 'Read the LightBnB build guide on GitHub' }))
     .toHaveAttribute('href', 'https://github.com/XxCryptoNightxX/LightBnB_WebApp/blob/master/README.md');
+  await expect(canvas.getByRole('link', { name: 'Explore components' }))
+    .toHaveAttribute('href', './?path=/story/components-lightbnb--search-filters');
   await expect(canvas.getByRole('link', { name: 'Build steps' })).toHaveAttribute('href', '#user-content-build-it-step-by-step');
   await expect(canvas.getByRole('heading', { name: 'Build it step by step' })).toHaveAttribute('id', 'user-content-build-it-step-by-step');
   await expect(canvas.getByRole('cell', { name: 'Price for one night' })).toBeVisible();
@@ -109,4 +121,23 @@ test('keeps retired catalog and exercise bookmarks usable', async ({ page }) => 
   await page.goto(`${storybook}/?path=/story/scheduler-components--days`);
   await canvas.getByRole('button', { name: /Tuesday/ }).click();
   await expect(canvas.getByRole('button', { name: /Tuesday/ })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('opens isolated project components without writing to the demo', async ({ page }) => {
+  const demoWrites = [];
+  page.on('request', (request) => {
+    if (/127\.0\.0\.1:300[0-7]\//.test(request.url()) && request.method() !== 'GET') demoWrites.push(request.url());
+  });
+  await page.goto(`${storybook}/?path=/story/web-development-projects--light-bnb`);
+  const canvas = page.frameLocator('#storybook-preview-iframe');
+  await canvas.getByRole('link', { name: 'Explore components' }).click();
+  await canvas.getByLabel('City').fill('Tofino');
+  await canvas.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(canvas.getByRole('status')).toHaveText('Showing sample stays in Tofino.');
+  await expect(canvas.getByRole('link', { name: 'View implementation on GitHub' }))
+    .toHaveAttribute('href', 'https://github.com/XxCryptoNightxX/LightBnB_WebApp/blob/master/public/index.html');
+  await page.goto(`${storybook}/?path=/story/components-jungle-rails--sold-out-card`);
+  await expect(canvas.getByText('Sold out', { exact: true })).toBeVisible();
+  await expect(canvas.getByRole('button', { name: 'Add to cart', exact: true })).toHaveCount(0);
+  expect(demoWrites).toEqual([]);
 });

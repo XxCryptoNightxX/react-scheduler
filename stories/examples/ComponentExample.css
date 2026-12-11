@@ -1,0 +1,54 @@
+.component-example {
+  --example-background: #fff;
+  --example-text: #19342c;
+  --example-line: #aabdb0;
+  --example-accent: #225842;
+  --example-highlight: #eef4ec;
+  max-width: 35rem;
+  margin: clamp(8px, 4vw, 36px) auto;
+  padding: clamp(14px, 4vw, 26px);
+  border: 1px solid var(--example-line);
+  border-radius: 14px;
+  background: var(--example-background);
+  color: var(--example-text);
+  overflow-wrap: anywhere;
+}
+
+.component-example h2 { font-size: 1.3rem; line-height: 1.25; margin: 0 0 .5rem; }
+.component-example h3 { font-size: 1rem; margin: .5rem 0; }
+.component-example p { margin-block: .55rem; }
+.component-example form, .component-example label { display: grid; gap: 8px; }
+.component-example form { gap: 14px; }
+.component-example label { font-weight: 600; }
+.component-example :is(input, textarea, select, button) {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--example-line);
+  border-radius: 7px;
+  padding: .55em .75em;
+  color: inherit;
+  background: var(--example-background);
+  font: inherit;
+}
+.component-example button { width: fit-content; font-weight: 650; cursor: pointer; }
+.component-example button[aria-pressed='true'], .component-example button[type='submit'] { background: var(--example-accent); color: white; }
+.component-example button:disabled { opacity: .58; cursor: default; }
+.component-example :focus-visible { outline: 3px solid #8a4e13; outline-offset: 3px; }
+.component-example a { color: var(--example-accent); text-underline-offset: .2em; }
+.component-example img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 9px; }
+.component-example footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--example-line); font-size: .9rem; }
+.component-example blockquote { margin-inline: 0; padding: 14px; background: var(--example-highlight); border-inline-start: 3px solid var(--example-accent); }
+.component-example code { font-size: .9rem; }
+.component-example output { display: block; }
+.component-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.component-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); gap: 10px; }
+.component-pairs { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; margin: 12px 0; }
+.component-pairs dt { font-weight: 650; }
+.component-pairs dd { margin: 0; text-align: end; }
+.component-highlight { color: var(--example-accent); font-weight: 700; }
+[data-course-theme='high-contrast'] .component-example {
+  --example-text: #000;
+  --example-line: #000;
+  --example-accent: #002a75;
+  --example-highlight: #f2f5ff;
+}

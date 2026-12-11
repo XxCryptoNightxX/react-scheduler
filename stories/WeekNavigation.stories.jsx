@@ -9,7 +9,7 @@ const sampleDays = [
 
 export default {
   id: 'scheduler-week-navigation',
-  title: 'Scheduler components/Week Navigation',
+  title: 'Components/Interview Scheduler/Week Navigation',
   component: DayList,
 };
 

@@ -5,7 +5,7 @@ import Button from '../src/components/Button.jsx';
 
 export default {
   id: 'scheduler-button',
-  title: 'Scheduler components/Button',
+  title: 'Components/Interview Scheduler/Button',
   component: Button,
   tags: ['autodocs'],
   parameters: {
