@@ -17,6 +17,12 @@ Book and reschedule one-hour interviews, see which slots are open, and export yo
 
 The screenshots use sample appointments from the browser tests. A new schedule opens empty.
 
+## Case study
+
+[![Open the live Scheduler demo. Maya’s sample interview moves from 10:00 AM to 9:00 AM.](docs/scheduler-reschedule.gif)](https://xxcryptonightxx.github.io/XxCryptoNightxX/scheduler/)
+
+I turned a Lighthouse Labs exercise into a standalone React app for booking and moving interviews. The rescheduling form disables occupied slots, and the app checks availability again before saving. Bookings stay in the browser and can be exported as a JSON backup. I used Storybook to exercise the available, booked, and rescheduling states.
+
 ## Quick start
 
 Use Node.js 26 and npm 10 or later. The [package engines](package.json) also list the supported Node.js 22 and 24 versions.
