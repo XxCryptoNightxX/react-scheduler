@@ -30,15 +30,26 @@ const projects = [
     ],
     setup: 'The NUC preview uses SQLite and demo checkout. The fork’s README explains how to run PostgreSQL and Stripe sandbox checkout.',
   },
+  {
+    name: 'LightBnB', description: 'Use PostgreSQL to store rental listings, reservations, and reviews.',
+    source: 'LightBnB_WebApp', story: 'light-bnb',
+    status: 'In progress. The live demo is pending.',
+  },
 ];
 
 export default { title: 'Web Development/Projects', parameters: { layout: 'fullscreen' } };
+
+function CourseResourcesLink() {
+  return <a href="./?path=/story/web-development-projects--course-resources" target="_top">Course resources</a>;
+}
 
 function ProjectLinks({ project, showGuide = false }) {
   const { name, port, source, story } = project;
   return (
     <div className="course-project-links">
-      <a href={`http://127.0.0.1:${port}/`} target="_blank" rel="noreferrer" aria-label={`Open ${name} demo`}>Open demo</a>
+      {port && (
+        <a href={`http://127.0.0.1:${port}/`} target="_blank" rel="noreferrer" aria-label={`Open ${name} demo`}>Open demo</a>
+      )}
       <a href={`https://github.com/XxCryptoNightxX/${source}`} target="_blank" rel="noreferrer" aria-label={`View ${name} on GitHub`}>GitHub</a>
       {showGuide && story && (
         <a href={`./?path=/story/web-development-projects--${story}`} target="_top" aria-label={`Open ${name} in Storybook`}>Storybook guide</a>
@@ -50,12 +61,13 @@ function ProjectLinks({ project, showGuide = false }) {
 export const Catalog = () => (
   <main className="course-catalog">
     <h1>Lighthouse Labs Web Development</h1>
-    <p>Live demos run on the NUC. GitHub links open the project branches and setup guides.</p>
+    <p>Available demos run on the NUC. GitHub links open the project repositories.</p>
+    <CourseResourcesLink />
     <ul className="course-projects">
       {projects.map((project) => (
         <li className="course-project" key={project.name}>
           <h2>{project.name}</h2>
-          <p>{project.description}</p>
+          <p>{project.description}{project.status && <><br />{project.status}</>}</p>
           <ProjectLinks project={project} showGuide />
         </li>
       ))}
@@ -80,3 +92,50 @@ function ProjectGuide({ story }) {
 
 export const Tweeter = () => <ProjectGuide story="tweeter" />;
 export const JungleRails = () => <ProjectGuide story="jungle-rails" />;
+
+export const CourseResources = () => (
+  <main className="course-catalog course-guide">
+    <a href="./?path=/story/web-development-projects--catalog" target="_top">All Web Development projects</a>
+    <h1>Lighthouse Labs course resources</h1>
+    <p>The full Compass course for Guillaume’s cohort hasn’t been recovered.</p>
+    <ul>
+      <li>
+        <a href="http://127.0.0.1:3006/assets/web-development-curriculum.pdf" target="_blank" rel="noreferrer">Official Web Development curriculum outline (PDF)</a>
+        {' '}— the recovered Lighthouse Labs brochure served from the NUC.
+      </li>
+      <li>
+        <a href="https://github.com/andydlindsay/lectures#web-immersive-lectures" target="_blank" rel="noreferrer">Andy Lindsay’s Web Immersive lecture notes</a>
+        {' '}— week-by-week instructor notes. See Week 5 for SQL, database design, and querying PostgreSQL from an app.
+      </li>
+      <li>
+        <a href="https://github.com/XxCryptoNightxX/lighthouse-web-notes" target="_blank" rel="noreferrer">Guillaume’s 2020 bootcamp notes</a>
+        {' '}— personal notes beginning in Week 1.
+      </li>
+    </ul>
+  </main>
+);
+
+export const LightBnb = {
+  name: 'LightBnB',
+  render: () => {
+    const project = projects.find(({ story }) => story === 'light-bnb');
+    return (
+      <main className="course-catalog course-guide">
+        <a href="./?path=/story/web-development-projects--catalog" target="_top">All Web Development projects</a>
+        <h1>{project.name}</h1>
+        <p>{project.description}</p>
+        <p>{project.status}</p>
+        <ProjectLinks project={project} />
+        <h2>Assignment resources</h2>
+        <p>The original Compass walkthrough hasn’t been recovered.</p>
+        <ul>
+          <li>
+            <a href="https://github.com/lighthouse-labs/LightBnB_WebApp#readme" target="_blank" rel="noreferrer">Official LightBnB starter README</a>
+            {' '}— explains how the database, Express routes, and jQuery frontend are organized.
+          </li>
+          <li><CourseResourcesLink /></li>
+        </ul>
+      </main>
+    );
+  },
+};
