@@ -3,6 +3,8 @@ import { GitHubReadme } from './GitHubReadme.jsx';
 import './WebDevelopmentProjects.css';
 
 const demoBase = 'https://xxcryptonightxx.github.io/XxCryptoNightxX/';
+const isLocalStorybook = typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
 
 const projects = [
   {
@@ -134,9 +136,15 @@ export const CourseResources = () => (
     <h1>Lighthouse Labs course resources</h1>
     <p>The full Compass course for Guillaume’s cohort hasn’t been recovered.</p>
     <ul>
+      {isLocalStorybook && (
+        <li>
+          <a href="http://127.0.0.1:3006/assets/web-development-curriculum.pdf" target="_blank" rel="noreferrer">Official Web Development curriculum outline (PDF)</a>
+          {' '}— the recovered Lighthouse Labs brochure served from the NUC.
+        </li>
+      )}
       <li>
-        <a href="http://127.0.0.1:3006/assets/web-development-curriculum.pdf" target="_blank" rel="noreferrer">Official Web Development curriculum outline (PDF)</a>
-        {' '}— the recovered Lighthouse Labs brochure served from the NUC.
+        <a href="https://19606064.fs1.hubspotusercontent-na1.net/hubfs/19606064/Web_Flex_Curriculum.pdf" target="_blank" rel="noreferrer">Lighthouse Labs Web Development Flex curriculum (PDF)</a>
+        {' '}— the published outline for the Flex program.
       </li>
       <li>
         <a href="https://github.com/andydlindsay/lectures#web-immersive-lectures" target="_blank" rel="noreferrer">Andy Lindsay’s Web Immersive lecture notes</a>
