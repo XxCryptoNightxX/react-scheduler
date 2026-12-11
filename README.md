@@ -1,5 +1,7 @@
 # Interview Scheduler
 
+![JavaScript](https://img.shields.io/badge/JavaScript-725900?style=flat-square&logo=javascript&logoColor=white) ![React](https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-6248B5?style=flat-square&logo=vite&logoColor=white) ![Storybook](https://img.shields.io/badge/Storybook-C62868?style=flat-square&logo=storybook&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-466900?style=flat-square&logo=vitest&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-286A3C?style=flat-square&logo=playwright&logoColor=white)
+
 Build a week-by-week interview planner with React and Vite. Book a one-hour slot, move it to another day, and watch availability update. The finished app runs in your browser and stores appointments on that browser origin.
 
 [Quick start](#quick-start) · [Build it step by step](#build-it-step-by-step) · [Storybook](#storybook) · [Tests and deployment](#tests-and-deployment)
