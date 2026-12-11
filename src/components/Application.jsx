@@ -3,6 +3,7 @@ import DayList from './DayList.jsx';
 import Appointment from './Appointment/index.jsx';
 import Button from './Button.jsx';
 import usePersistentState from '../usePersistentState.js';
+import makeSampleSchedule from '../sampleSchedule.js';
 import {
   STORAGE_KEY,
   TIMES,
@@ -20,10 +21,10 @@ import {
 } from '../model.js';
 import '../index.css';
 
-export default function Application() {
+export default function Application({ sampleSchedule }) {
   const [schedule, update, warning] = usePersistentState(
     STORAGE_KEY,
-    EMPTY_SCHEDULE,
+    sampleSchedule ?? EMPTY_SCHEDULE,
     validSchedule,
   );
   const [week, setWeek] = useState(() => startOfWeek(new Date()));
@@ -94,6 +95,16 @@ export default function Application() {
     });
     setNotice('Appointment cancelled. The time slot is available again.');
   }
+  function addSampleInterviews() {
+    const samples = makeSampleSchedule(week).appointments;
+    const count = Object.keys(samples).filter((key) => !schedule.appointments[key]).length;
+    if (count === 0) {
+      setNotice('All sample time slots are already booked.');
+      return;
+    }
+    update((previous) => ({ ...previous, appointments: { ...samples, ...previous.appointments } }));
+    setNotice(count === 1 ? 'Added one sample interview.' : `Added ${count} sample interviews.`);
+  }
   async function importFile(event) {
     const file = event.target.files?.[0];
     event.target.value = '';
@@ -159,7 +170,9 @@ export default function Application() {
             <h1>Your interview week.</h1>
             <span className="week-summary">{totalWeek} booked this week</span>
           </div>
-          <p>A clear schedule. A little less back-and-forth.</p>
+          <p>{sampleSchedule
+            ? 'Try editing, rescheduling, or cancelling a fictional interview. Changes stay in this browser.'
+            : 'A clear schedule. A little less back-and-forth.'}</p>
         </header>
         <div className="week-toolbar">
           <div className="week-navigation">
@@ -189,6 +202,7 @@ export default function Application() {
             </button>
           </div>
           <div className="backup-actions">
+            {sampleSchedule && <button onClick={addSampleInterviews}>Add sample interviews</button>}
             <button onClick={exportFile}>Export backup ↗</button>
             <button onClick={() => fileInput.current.click()}>Import backup</button>
             <input
