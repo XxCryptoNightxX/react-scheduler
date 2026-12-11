@@ -1,66 +1,97 @@
 # Interview Scheduler
 
-A complete personal interview planner built with React and Vite. It runs without a backend and starts with an empty schedule.
+Build a week-by-week interview planner with React and Vite. Book a one-hour slot, move it to another day, and watch availability update. The finished app runs in your browser and stores appointments on that browser origin.
 
-## Run locally
+[Quick start](#quick-start) · [Build it step by step](#build-it-step-by-step) · [Storybook](#storybook) · [Tests and deployment](#tests-and-deployment)
 
-Use Node 26 (verified with 26.13.0) and npm 10 or later. The declared engine range also supports Node 22.22.2+ and 24.15+ within those major versions.
+<img src="docs/scheduler-desktop.png" width="780" alt="Desktop Scheduler showing weekly availability, a booked interview, and the next available slot">
+
+<details>
+<summary>See the mobile layout</summary>
+
+<img src="docs/scheduler-mobile.png" width="350" alt="Mobile Scheduler showing the week selector, backup controls, and a sample interview">
+
+</details>
+
+The screenshots use sample appointments from the browser tests. A new schedule opens empty.
+
+## Quick start
+
+Use Node.js 26 and npm 10 or later. The [package engines](package.json) also list the supported Node.js 22 and 24 versions.
 
 ```sh
+git clone https://github.com/XxCryptoNightxX/react-scheduler.git
+cd react-scheduler
 npm ci
 npm start
 ```
 
-Open the localhost URL printed by Vite. The server binds to 127.0.0.1 by default.
+Open the localhost URL Vite prints. If you’re using the NUC, [open the running Scheduler preview](http://127.0.0.1:3002/).
 
-## Use the planner
+## Build it step by step
 
-- Navigate weeks and choose any day, Monday through Sunday. Use **Go to date** to jump directly to a different week.
-- Book a one-hour interview at 9, 10, or 11 AM, or 1, 2, 3, or 4 PM.
-- Enter the student and interviewer names, plus optional notes. Names are limited to 80 characters and notes to 1,000.
-- Edit an appointment to change its details or move it to another available date and time. Use **Discard changes** to exit the form or **Cancel appointment** to free the slot after confirmation.
-- See per-day availability and the week's booking total update immediately.
-- Export all appointments to a JSON backup. Import validates the file and asks before replacing the current schedule.
-- Use keyboard controls, responsive phone/desktop layouts, and live status/error messages.
-- Open **How to use the scheduler** above the daily schedule for the in-app guide.
+This guide follows the implementation in this repository. The [Lighthouse Labs Scheduler starter](https://github.com/lighthouse-labs/scheduler) provides the original coursework context.
 
-Dates and times follow the device's local time zone; there is no time-zone conversion. A slot can contain one interview. Availability is based on this local planner, not anyone else's calendar.
+### 1. Model a week and its appointment slots
 
-## Storage and backups
+Start in [`src/model.js`](src/model.js). Use local dates to find Monday, list seven days, and define the seven one-hour start times. Key an appointment by date and time so that Monday at 9 AM and Tuesday at 9 AM use separate records.
 
-Appointments persist in localStorage and synchronize between tabs on the same browser origin. They are not sent to a server. The origin includes the port, so development, preview, and deployment can each have separate schedules.
+**Checkpoint.** Confirm that the 9 AM slot on each day is independent and that **Go to date** opens the week containing the selected date.
 
-This is a personal planner: it does not provide shared multi-user scheduling, authentication, automatic cloud backup, or conflict resolution for simultaneous edits. Clearing site data removes local appointments. Export backups regularly; import replaces the full schedule after confirmation. Imported backups are limited to 2 MB and 10,000 valid appointments. Malformed storage or failed writes show a message; changes remain available in memory for the current visit and can be exported.
+### 2. Render the week, the selected day, and its availability
 
-## Verify
+In [`Application.jsx`](src/components/Application.jsx), hold the selected date and render [the day list](src/components/DayList.jsx). Give each day its own availability count and show the corresponding slots. Keep the booked count derived from appointments so the list and schedule update together.
 
-```sh
-npm test
-npm run test:security
-npm audit
-npx playwright install chromium
-npm run test:e2e
-npm run build-storybook
+**Checkpoint.** Move backward and forward a week, use **This week** to return, and switch days with the keyboard.
+
+### 3. Build the booking form and booked card
+
+Use [the Appointment component](src/components/Appointment/index.jsx) for the open slot, form, and saved card. Collect a student and interviewer, allow optional notes, and trim the required fields before saving. Names accept up to 80 characters and notes accept up to 1,000.
+
+**Checkpoint.** Open **Book an interview**, try submitting blank names, then save a valid booking. The slot should change to **Booked** and the day’s available count should drop by one.
+
+### 4. Edit, move, or cancel an interview
+
+Reuse the booking form to update the details. When moving an appointment, keep it intact until the destination date and time pass validation and the slot is free. Use an explicit confirmation before cancelling.
+
+**Checkpoint.** Edit a booking and move it to a different day. Verify the original slot reopened and the new one is booked. Try moving it onto a slot that already has an interview, then cancel a booking and verify that slot reopens.
+
+### 5. Save locally and round-trip a backup
+
+Connect the schedule to [`usePersistentState.js`](src/usePersistentState.js). Save validated appointments to `localStorage`, listen for storage changes from other tabs on the same origin, and use [the model’s backup helpers](src/model.js) for JSON export and import.
+
+**Checkpoint.** Export a backup, cancel a sample booking, then import the backup and confirm replacement. Reload and check that the restored interview is still there.
+
+```mermaid
+flowchart LR
+  Date["Select a date"] --> Slot["Choose an available slot"]
+  Slot --> Form["Enter interview details"]
+  Form --> Save["Validate and save"]
+  Save --> Week["Update availability"]
+  Save --> Storage["Save locally or export JSON"]
 ```
 
-The 15 unit/interaction tests cover buttons, keyboard day selection, availability labels, booking/reloading, validation, editing/cancelling, day/week isolation, backup confirmation, invalid/oversized backups, and storage failures. Playwright checks the built app on desktop and mobile, including two tabs, export/import, and reload persistence. Screenshots are saved to test-results. GitHub Actions runs verification on pushes and pull requests.
+> [!NOTE]
+> The schedule is personal. Availability reflects this planner’s own bookings. Dates use the device’s local time zone, and each browser origin, including its port, stores its own schedule. Import replaces the full schedule after confirmation. Backup files can contain up to 10,000 appointments and must be at most 2 MB. Export a backup before clearing site data.
 
-## Component previews
+## Storybook
 
 ```sh
 npm run storybook
-npm run build-storybook
 ```
 
-Storybook contains working previews of buttons, day selection, an interactive booking flow, and a sample booked card. The static output goes to storybook-static. Sample names in the component previews are illustrative; the actual app begins empty.
+Start with **Scheduler → Components**. Compare Buttons, change the selection in Days, save a sample interview in Booking, and inspect the finished card in Booked. These component examples use their own sample state.
 
-## Production build
+The [course exercises branch](https://github.com/XxCryptoNightxX/react-scheduler/tree/storybook/course-exercises#readme) has the expanded appointment stories, course catalog, and Storybook 11 add-ons. On the NUC, [open the expanded Storybook](http://127.0.0.1:9010/?path=/story/web-development-projects--catalog).
 
-```sh
-npm run build
-npm run preview
-```
+## Tests and deployment
 
-Serve dist over HTTP(S) with any static host. The relative asset base supports hosting under a subdirectory. No backend deployment, accounts, external API, or secrets are required.
+| Command | What it checks or produces |
+| --- | --- |
+| `npm test` | Date validation, day selection, booking, rescheduling, backups, and storage behavior |
+| `npm run test:security` and `npm audit` | Dependency guard and package audit |
+| `npx playwright install chromium` then `npm run test:e2e` | Built app workflows in desktop and mobile Chromium |
+| `npm run build-storybook` | Static component previews in `storybook-static/` |
+| `npm run build` and `npm run preview` | Production build in `dist/` and a local check of that build |
 
-The former Create React App, legacy Storybook, and native node-sass dependencies have been replaced. The lockfile no longer includes selfsigned or node-forge. The security check guards against reintroducing the retired tool chain. A scoped glob override updates Storybook's docgen tooling to a patched release; verify the Storybook build when changing it.
+[GitHub Actions](.github/workflows/ci.yml) runs these checks on pushes and pull requests. Serve `dist/` over HTTP(S) on a static host. The project uses relative asset paths for subdirectory hosting.
