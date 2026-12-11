@@ -15,6 +15,5 @@ jobs:
       - run: npm run test:security
       - run: npm audit
       - run: npm test
-      - run: npm run build-storybook
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

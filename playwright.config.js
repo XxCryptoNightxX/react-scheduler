@@ -12,9 +12,16 @@ export default defineConfig({
     { name: 'desktop', use: { viewport: { width: 1365, height: 1000 } } },
     { name: 'mobile', use: { ...devices['iPhone 13'], defaultBrowserType: 'chromium' } },
   ],
-  webServer: {
-    command: 'npm run preview -- --port 4174 --strictPort',
-    url: 'http://127.0.0.1:4174',
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    {
+      command: 'npm run preview -- --port 4174 --strictPort --bypass-lock',
+      url: 'http://127.0.0.1:4174',
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: 'npm run preview -- --outDir storybook-static --port 4175 --strictPort --bypass-lock',
+      url: 'http://127.0.0.1:4175/index.json',
+      reuseExistingServer: !process.env.CI,
+    },
+  ],
 });

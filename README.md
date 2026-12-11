@@ -43,7 +43,7 @@ npm run test:e2e
 npm run build-storybook
 ```
 
-The 15 unit/interaction tests cover buttons, keyboard day selection, availability labels, booking/reloading, validation, editing/cancelling, day/week isolation, backup confirmation, invalid/oversized backups, and storage failures. Playwright checks the built app on desktop and mobile, including two tabs, export/import, and reload persistence. Screenshots are saved to test-results. GitHub Actions runs verification on pushes and pull requests.
+The 15 unit/interaction tests cover buttons, keyboard day selection, availability labels, booking/reloading, validation, editing/cancelling, day/week isolation, backup confirmation, invalid/oversized backups, and storage failures. Playwright checks the built app and Storybook on desktop and mobile, including the glass toolbar’s solid high-contrast fallback and the appointment exercises. Screenshots are saved to test-results. GitHub Actions runs verification on pushes and pull requests.
 
 ## Component previews
 
@@ -58,7 +58,7 @@ Work through the Scheduler stories in this order:
 2. **Day List Item** — compare unselected, selected, full, and clickable days from this repository’s [earlier course work](https://github.com/XxCryptoNightxX/react-scheduler/blob/a7db51538b0d4278c80bb93a37cc17fca0a3fb87/stories/index.js). Try switching days in **Components → Days**.
 3. **Appointment** — start with available and booked slots. Then open the create form, validation error, edit form, reschedule, and cancellation confirmation. These previews use the current Scheduler components and sample data.
 
-The static output goes to `storybook-static`.
+The static output goes to `storybook-static`. Storybook 11 uses a web approximation of [Apple’s Liquid Glass material](https://developer.apple.com/design/human-interface-guidelines/materials) in the navigation and toolbar. The material switches to solid surfaces when the browser requests reduced transparency, increased contrast, or forced colors.
 
 ## Production build
 
@@ -69,4 +69,4 @@ npm run preview
 
 Serve dist over HTTP(S) with any static host. The relative asset base supports hosting under a subdirectory. No backend deployment, accounts, external API, or secrets are required.
 
-The former Create React App, legacy Storybook, and native node-sass dependencies have been replaced. The lockfile no longer includes selfsigned or node-forge. The security check guards against reintroducing the retired tool chain. A scoped glob override updates Storybook's docgen tooling to a patched release; verify the Storybook build when changing it.
+The former Create React App, legacy Storybook, and native node-sass dependencies have been replaced. The security check guards against reintroducing the retired tool chain. Storybook 11’s default doc generation removes the old dependency on glob and minimatch.
