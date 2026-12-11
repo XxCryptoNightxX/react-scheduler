@@ -4,7 +4,7 @@ import { cad, componentExample } from './examples/ComponentExample.jsx';
 
 const repo = 'https://github.com/XxCryptoNightxX/jungle-rails/blob/master/app/views/';
 const product = { name: 'Terracotta Monstera', price: 4499 };
-const productPhoto = 'https://raw.githubusercontent.com/XxCryptoNightxX/jungle-rails/74de8143adecb8e7bcc982af4d51e0e15867d/db/seed_assets/catalog-terracotta-monstera.jpg';
+const productPhoto = 'https://raw.githubusercontent.com/XxCryptoNightxX/jungle-rails/74de8143adecb8e7bcc982af4d51e0bd0e15867d/db/seed_assets/catalog-terracotta-monstera.jpg';
 const productSource = { implementation: repo + 'products/_product.html.erb' };
 
 export default {
