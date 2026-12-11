@@ -10,7 +10,8 @@ const projects = [
     name: 'Tweeter', description: 'Write short posts and see them in a timeline that persists between visits.',
     port: 3004, source: 'tweeter', story: 'tweeter',
     steps: [
-      'Open the composer and enter a display name and handle.',
+      'Select Show sample posts to see an example feed.',
+      'Select Edit posting profile and enter a display name and handle.',
       'Type a post. Check how the counter and Post button respond when you exceed 140 characters.',
       'Publish the post and reload. The author, handle, and post should still appear in the timeline.',
     ],
