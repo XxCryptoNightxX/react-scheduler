@@ -10,13 +10,13 @@ const rehypePlugins = [rehypeRaw, rehypeSlug, rehypeSanitize];
 
 function resolveUrl(value, base) {
   try {
-    return new URL(value, base).href;
+    return new URL(value, base);
   } catch {
     return undefined;
   }
 }
 
-export function GitHubReadme({ name, raw, source }) {
+export function GitHubReadme({ name, raw, source, demoUrl, localPreviewPorts }) {
   const [readme, setReadme] = useState(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -68,11 +68,15 @@ export function GitHubReadme({ name, raw, source }) {
               // rehype-sanitize prefixes heading IDs to prevent DOM clobbering.
               return <a {...props} href={'#user-content-' + href.slice(1)} />;
             }
-            return <a {...props} href={resolveUrl(href, source)} target="_blank" rel="noreferrer" />;
+            const url = resolveUrl(href, source);
+            const isLocalPreview = url && ['http:', 'https:'].includes(url.protocol) &&
+              ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) &&
+              localPreviewPorts.includes(url.port) && url.pathname === '/' && !url.search && !url.hash;
+            return <a {...props} href={isLocalPreview ? demoUrl : url?.href} target="_blank" rel="noreferrer" />;
           },
           img({ node, src, alt, ...props }) {
             const imageUrl = src && resolveUrl(src, raw);
-            return imageUrl ? <img {...props} src={imageUrl} alt={alt || ''} loading="lazy" /> : null;
+            return imageUrl ? <img {...props} src={imageUrl.href} alt={alt || ''} loading="lazy" /> : null;
           },
         }}
       >{readme.markdown}</Markdown>

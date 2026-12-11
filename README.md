@@ -62,7 +62,7 @@ The static output goes to `storybook-static`. Storybook 11 uses a web approximat
 
 ### Course catalog
 
-Open **Projects → Catalog** to see all six apps. A project page links to the NUC demo and renders the current README from GitHub each time you open the story. The GitHub link also opens the original file. **Course Resources** links to the recovered curriculum, instructor notes, and personal bootcamp notes.
+Open **Projects → Catalog** to see all six apps. Each project page links to its live GitHub Pages demo and renders the current README from GitHub each time you open the story. The GitHub link also opens the original file. **Course Resources** links to the recovered curriculum, instructor notes, and personal bootcamp notes.
 
 Open **Components** for individual buttons, forms, cards, and workflow states grouped by project. The Scheduler stories render its React components directly. The other project stories use isolated examples with sample data and link to the corresponding application code. Use **Explore components** on a project page to jump into its first example.
 

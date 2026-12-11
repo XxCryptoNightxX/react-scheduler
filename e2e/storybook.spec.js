@@ -92,6 +92,40 @@ test('runs the appointment validation and rescheduling exercises', async ({ page
   await expect(page.getByRole('article', { name: 'Appointment at 11:00 AM' })).toBeVisible();
 });
 
+test('opens all six public demos from the project guides', async ({ page }) => {
+  const demos = [
+    ['Interview Scheduler', 'scheduler', '3002'],
+    ['Quote Generator', 'quote-generator', '3000'],
+    ['TinyApp', 'tinyapp', '3003'],
+    ['Tweeter', 'tweeter', '8080'],
+    ['Jungle Rails', 'jungle', '3005'],
+    ['LightBnB', 'lightbnb', '3007'],
+  ];
+  let port;
+  await page.route('https://raw.githubusercontent.com/XxCryptoNightxX/**/README.md', (route) =>
+    route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      contentType: 'text/plain',
+      body: [
+        `[Run the preview](http://127.0.0.1:${port}/)`,
+        `[Local API example](http://localhost:${port}/api/example)`,
+      ].join('\n\n'),
+    }),
+  );
+  await page.goto(`${storybook}/?path=/story/web-development-projects--catalog`);
+  const canvas = page.frameLocator('#storybook-preview-iframe');
+  for (const [name, path, localPort] of demos) {
+    port = localPort;
+    const expected = `https://xxcryptonightxx.github.io/XxCryptoNightxX/${path}/`;
+    await canvas.getByRole('link', { name: `Open ${name} in Storybook` }).click();
+    await expect(canvas.getByRole('link', { name: `Open ${name} demo` })).toHaveAttribute('href', expected);
+    await expect(canvas.getByRole('link', { name: 'Run the preview' })).toHaveAttribute('href', expected);
+    await expect(canvas.getByRole('link', { name: 'Local API example' }))
+      .toHaveAttribute('href', `http://localhost:${localPort}/api/example`);
+    await canvas.getByRole('link', { name: 'Back to project catalog' }).click();
+  }
+});
+
 test('opens each project from one catalog and loads the full current README', async ({ page }) => {
   const raw = 'https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/refs/heads/master/README.md';
   let loads = 0;
@@ -136,7 +170,8 @@ test('opens each project from one catalog and loads the full current README', as
   await expect(canvas.getByRole('alert')).toHaveText('The README could not load from GitHub.');
   await canvas.getByRole('button', { name: 'Retry README' }).click();
   await expect(canvas.getByRole('heading', { name: 'LightBnB', exact: true })).toBeVisible();
-  await expect(canvas.getByRole('link', { name: 'Open LightBnB demo' })).toHaveAttribute('href', 'http://127.0.0.1:3007/');
+  await expect(canvas.getByRole('link', { name: 'Open LightBnB demo' }))
+    .toHaveAttribute('href', 'https://xxcryptonightxx.github.io/XxCryptoNightxX/lightbnb/');
   await expect(canvas.getByRole('link', { name: 'Read the LightBnB build guide on GitHub' }))
     .toHaveAttribute('href', 'https://github.com/XxCryptoNightxX/LightBnB_WebApp/blob/master/README.md');
   await expect(canvas.getByRole('link', { name: 'Explore components' }))
@@ -168,7 +203,9 @@ test('keeps retired catalog and exercise bookmarks usable', async ({ page }) => 
 test('opens isolated project components without writing to the demo', async ({ page }) => {
   const demoWrites = [];
   page.on('request', (request) => {
-    if (/127\.0\.0\.1:300[0-7]\//.test(request.url()) && request.method() !== 'GET') demoWrites.push(request.url());
+    if (new URL(request.url()).hostname === 'xxcryptonightxx.github.io' && request.method() !== 'GET') {
+      demoWrites.push(request.url());
+    }
   });
   await page.goto(`${storybook}/?path=/story/web-development-projects--light-bnb`);
   const canvas = page.frameLocator('#storybook-preview-iframe');

@@ -2,12 +2,15 @@ import React from 'react';
 import { GitHubReadme } from './GitHubReadme.jsx';
 import './WebDevelopmentProjects.css';
 
+const demoBase = 'https://xxcryptonightxx.github.io/XxCryptoNightxX/';
+
 const projects = [
   {
     id: 'interview-scheduler',
     name: 'Interview Scheduler',
     description: 'Book or move an interview and track availability across the week.',
-    port: 3002,
+    demoPath: 'scheduler',
+    localPreviewPorts: ['3002'],
     repository: 'react-scheduler',
     firstComponent: 'scheduler-button--base',
   },
@@ -15,7 +18,8 @@ const projects = [
     id: 'quote-generator',
     name: 'Quote Generator',
     description: 'Discover quotes, copy them, or save a collection of favorites.',
-    port: 3000,
+    demoPath: 'quote-generator',
+    localPreviewPorts: ['3000'],
     repository: 'quote-generator',
     firstComponent: 'components-quote-generator--featured-quote',
   },
@@ -23,7 +27,8 @@ const projects = [
     id: 'tiny-app',
     name: 'TinyApp',
     description: 'Shorten a URL, update its destination, and count visits from your dashboard.',
-    port: 3003,
+    demoPath: 'tinyapp',
+    localPreviewPorts: ['3003'],
     repository: 'tinyapp',
     firstComponent: 'components-tinyapp--sign-in',
   },
@@ -31,7 +36,8 @@ const projects = [
     id: 'tweeter',
     name: 'Tweeter',
     description: 'Publish short posts with a saved profile and see them appear instantly.',
-    port: 3004,
+    demoPath: 'tweeter',
+    localPreviewPorts: ['3004', '8080'],
     repository: 'tweeter',
     firstComponent: 'components-tweeter--compose-post',
   },
@@ -39,7 +45,8 @@ const projects = [
     id: 'jungle-rails',
     name: 'Jungle Rails',
     description: 'Browse a storefront, manage a cart, and trace a demo order to its receipt.',
-    port: 3005,
+    demoPath: 'jungle',
+    localPreviewPorts: ['3005'],
     repository: 'jungle-rails',
     branch: 'finish/jungle',
     firstComponent: 'components-jungle-rails--category-filter',
@@ -48,7 +55,8 @@ const projects = [
     id: 'light-bnb',
     name: 'LightBnB',
     description: 'Find or host a rental, book a stay, and review it after checkout.',
-    port: 3007,
+    demoPath: 'lightbnb',
+    localPreviewPorts: ['3007'],
     repository: 'LightBnB_WebApp',
     firstComponent: 'components-lightbnb--search-filters',
   },
@@ -83,20 +91,22 @@ export const Catalog = () => (
 );
 
 function ProjectGuide({ id }) {
-  const { name, port, repository, firstComponent, branch = 'master' } = projects.find((project) => project.id === id);
+  const { name, demoPath, localPreviewPorts, repository, firstComponent, branch = 'master' } =
+    projects.find((project) => project.id === id);
+  const demoUrl = new URL(demoPath + '/', demoBase).href;
   const source = 'https://github.com/XxCryptoNightxX/' + repository + '/blob/' + branch + '/README.md';
   const raw = 'https://raw.githubusercontent.com/XxCryptoNightxX/' + repository + '/refs/heads/' + branch + '/README.md';
   return (
     <main className="course-catalog course-guide">
       <a href={projectStory('catalog')} target="_top">Back to project catalog</a>
       <div className="course-project-links">
-        <a href={'http://127.0.0.1:' + port + '/'} target="_blank" rel="noreferrer"
-          aria-label={'Open ' + name + ' demo'}>Open demo on the NUC</a>
+        <a href={demoUrl} target="_blank" rel="noreferrer"
+          aria-label={'Open ' + name + ' demo'}>Open live demo</a>
         <a href={source} target="_blank" rel="noreferrer"
           aria-label={'Read the ' + name + ' build guide on GitHub'}>Open README on GitHub</a>
         <a href={'./?path=/story/' + firstComponent} target="_top">Explore components</a>
       </div>
-      <GitHubReadme key={raw} name={name} source={source} raw={raw} />
+      <GitHubReadme key={raw} name={name} source={source} raw={raw} demoUrl={demoUrl} localPreviewPorts={localPreviewPorts} />
     </main>
   );
 }
