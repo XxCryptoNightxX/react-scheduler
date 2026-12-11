@@ -33,3 +33,17 @@
 .course-guide h2 { margin: 2rem 0 .5rem; }
 .course-guide ol { padding-left: 1.5rem; }
 .course-guide li + li { margin-top: .5rem; }
+
+[data-course-theme='high-contrast'] .course-catalog {
+  background: #fff;
+  color: #000;
+}
+
+[data-course-theme='high-contrast'] .course-project {
+  border-color: #000;
+  background: #fff;
+}
+
+[data-course-theme='high-contrast'] .course-catalog p { color: inherit; }
+[data-course-theme='high-contrast'] .course-catalog a { color: #002a75; }
+[data-course-theme='high-contrast'] .course-project-links a:first-child { color: #fff; background: #002a75; }

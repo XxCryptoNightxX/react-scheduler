@@ -60,6 +60,24 @@ Work through the Scheduler stories in this order:
 
 The static output goes to `storybook-static`. Storybook 11 uses a web approximation of [Apple’s Liquid Glass material](https://developer.apple.com/design/human-interface-guidelines/materials) in the navigation and toolbar. The material switches to solid surfaces when the browser requests reduced transparency, increased contrast, or forced colors.
 
+### Course catalog
+
+Open **Web Development → Projects → Catalog** for the course demos and illustrated GitHub guides. The LightBnB story links to the live PostgreSQL app and covers searching, hosting, booking, and cancellation. **Course Resources** links to the recovered curriculum, instructor notes, and personal bootcamp notes.
+
+### Storybook add-ons
+
+- Open **Docs** under Web Development Projects for the generated story reference.
+- Use **Accessibility** to inspect findings, **Interactions** to replay story actions, and **Tests** in the development sidebar to run browser story tests. The repository’s default accessibility mode reports findings for review.
+- Use the **Themes** toolbar to switch between Standard and High contrast for the course pages. View LightBnB’s reference screenshot in **Design**.
+- Links and Onboarding are configured in [Storybook’s main config](.storybook/main.js). The development server also exposes its Storybook MCP endpoint at `/mcp`.
+
+```sh
+npx playwright install chromium
+npm run test:stories
+```
+
+The React/Vite framework and add-ons use the [Storybook 11 configuration](https://storybook.js.org/docs/get-started/frameworks/react-vite).
+
 ## Production build
 
 ```sh

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { expect } from 'storybook/test';
 import Button from '../src/components/Button.jsx';
 
 export default { title: 'Scheduler/Button', component: Button };
@@ -18,4 +19,10 @@ function ClickableButton() {
   );
 }
 
-export const Clickable = { render: ClickableButton };
+export const Clickable = {
+  render: ClickableButton,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Clickable' }));
+    await expect(canvas.getByRole('status')).toHaveTextContent('Clicks: 1');
+  },
+};

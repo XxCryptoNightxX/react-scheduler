@@ -44,7 +44,7 @@ const projects = [
   },
 ];
 
-export default { title: 'Web Development/Projects', parameters: { layout: 'fullscreen' } };
+export default { title: 'Web Development/Projects', tags: ['autodocs'], parameters: { layout: 'fullscreen' } };
 
 function CourseResourcesLink() {
   return <a href="./?path=/story/web-development-projects--course-resources" target="_top">Course resources</a>;
@@ -126,4 +126,10 @@ export const CourseResources = () => (
 export const LightBnb = {
   name: 'LightBnB',
   render: () => <ProjectGuide story="light-bnb" />,
+  parameters: {
+    design: {
+      type: 'image',
+      url: 'https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/f95b4dfdb51e4b2a185f0485664d111e3a7c255b/docs/lightbnb-preview.png',
+    },
+  },
 };
