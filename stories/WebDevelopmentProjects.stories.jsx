@@ -111,6 +111,7 @@ export const LightBnb = {
   render: () => <ProjectGuide id="light-bnb" />,
   parameters: {
     design: {
+      disable: false,
       type: 'image',
       url: 'https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/0f0d5df2279cf7cc72b80aff8e7b38de0462e63a/docs/lightbnb-preview.png',
     },

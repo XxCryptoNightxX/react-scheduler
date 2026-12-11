@@ -9,5 +9,9 @@ export default {
       attributeName: 'data-course-theme',
     }),
   ],
-  parameters: { layout: 'padded', a11y: { test: 'todo' } },
+  parameters: {
+    layout: 'padded',
+    a11y: { test: 'todo' },
+    design: { disable: true },
+  },
 };

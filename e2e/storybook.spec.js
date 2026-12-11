@@ -14,6 +14,48 @@ test('opens the Storybook manager and switches glass to a solid surface', async 
   await expect(toolbar).toHaveCSS('background-color', 'rgb(234, 241, 250)');
 });
 
+test('keeps preview menus readable and fills the canvas with the selected background', async ({ page, isMobile }) => {
+  await page.goto(`${storybook}/?path=/story/components-quote-generator--empty-collection`);
+  const canvas = page.frameLocator('#storybook-preview-iframe');
+  await expect(canvas.getByText('Your history is empty.', { exact: false })).toBeVisible();
+
+  if (!isMobile) {
+    await page.getByRole('switch', { name: 'Settings' }).click();
+    const menu = page.getByRole('dialog', { name: 'Settings' });
+    await expect(menu.getByRole('link', { name: 'About your Storybook' })).toBeVisible();
+    await expect(menu.locator(':scope > div', { hasText: 'About your Storybook' }))
+      .toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await page.keyboard.press('Escape');
+  }
+
+  await page.getByRole('button', { name: 'Preview background' }).click();
+  const backgrounds = page.getByRole('listbox', { name: 'Preview background' });
+  await expect(backgrounds.locator('..')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await backgrounds.getByRole('option', { name: 'dark', exact: true }).click();
+  const canvasBody = canvas.locator('body');
+  await expect(canvasBody).toHaveCSS('background-color', 'rgb(51, 51, 51)');
+  expect(await canvasBody.evaluate((body) => body.getBoundingClientRect().height >= window.innerHeight)).toBe(true);
+
+  await page.getByRole('button', { name: 'Vision filter' }).click();
+  const visionFilters = page.getByRole('listbox', { name: 'Vision filter' });
+  await expect(visionFilters.locator('..')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await visionFilters.getByRole('option', { name: /Blurred vision/ }).click();
+  await expect(canvasBody).toHaveCSS('filter', /blur\(/);
+});
+
+test('offers the Design panel only on stories with an attached design', async ({ page, isMobile }) => {
+  await page.goto(`${storybook}/?path=/story/web-development-projects--light-bnb`);
+  if (isMobile) await page.getByRole('button', { name: 'Open addon panel' }).click();
+  await page.getByRole('tab', { name: 'Design (1)' }).click();
+  await expect(page.getByRole('tabpanel', { name: 'Design (1)' }).getByRole('button', { name: 'Zoom in' })).toBeVisible();
+
+  await page.goto(`${storybook}/?path=/story/components-quote-generator--empty-collection`);
+  const openPanel = page.getByRole('button', { name: 'Open addon panel' });
+  if (isMobile && await openPanel.isVisible()) await openPanel.click();
+  await expect(page.getByRole('tabpanel', { name: 'Controls' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: /^Design/ })).toHaveCount(0);
+});
+
 test('opens the story navigation', async ({ page, isMobile }) => {
   const response = await page.request.get(`${storybook}/index.json`);
   const { entries } = await response.json();

@@ -14,6 +14,11 @@
     box-shadow: inset 0 1px 0 #fff, 0 4px 16px #233c6220;
   }
 
+  [role="dialog"][aria-label="Storybook menu"] > div:has([data-radix-scroll-area-viewport]),
+  body > div:has(> [role="listbox"]:is([aria-label="Preview background"], [aria-label="Vision filter"])) {
+    background-color: #fff;
+  }
+
   @supports (backdrop-filter: blur(1px)) {
     body .sidebar-container,
     body [aria-label="Navigation controls"],

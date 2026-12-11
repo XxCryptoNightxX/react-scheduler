@@ -1,3 +1,4 @@
+import { STORY_RENDERED } from 'storybook/internal/core-events';
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
 
@@ -17,6 +18,17 @@ if (newStory) {
   window.location.replace(currentUrl);
 }
 
+addons.register('course-design-panel', (api) => {
+  api.on(STORY_RENDERED, () => {
+    if (
+      api.getSelectedPanel() === 'STORYBOOK_ADDON_DESIGNS/panel' &&
+      api.getCurrentStoryData()?.parameters?.design?.disable
+    ) {
+      api.setSelectedPanel('addon-controls');
+    }
+  });
+});
+
 addons.setConfig({
   layoutCustomisations: {
     showPanel({ storyId }, defaultValue) {
@@ -32,7 +44,7 @@ addons.setConfig({
     fontBase: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     colorPrimary: '#235bac',
     colorSecondary: '#235bac',
-    appBg: 'transparent',
+    appBg: '#f8fafc',
     appContentBg: '#f8fafc',
     appPreviewBg: '#f6f7f2',
     appBorderColor: '#b8c8dc',
