@@ -55,18 +55,18 @@ npm run build-storybook
 Work through the Scheduler stories in this order:
 
 1. **Button** — compare the base, confirm, danger, clickable, and disabled examples from the [official Lighthouse Labs starter](https://github.com/lighthouse-labs/scheduler/blob/master/stories/index.js).
-2. **Day List Item** — compare unselected, selected, full, and clickable days from this repository’s [earlier course work](https://github.com/XxCryptoNightxX/react-scheduler/blob/a7db51538b0d4278c80bb93a37cc17fca0a3fb87/stories/index.js). Try switching days in **Components → Days**.
+2. **Day List Item** — compare unselected, selected, and full days from this repository’s [earlier course work](https://github.com/XxCryptoNightxX/react-scheduler/blob/a7db51538b0d4278c80bb93a37cc17fca0a3fb87/stories/index.js). Try moving between days in **Week Navigation**.
 3. **Appointment** — start with available and booked slots. Then open the create form, validation error, edit form, reschedule, and cancellation confirmation. These previews use the current Scheduler components and sample data.
 
 The static output goes to `storybook-static`. Storybook 11 uses a web approximation of [Apple’s Liquid Glass material](https://developer.apple.com/design/human-interface-guidelines/materials) in the navigation and toolbar. The material switches to solid surfaces when the browser requests reduced transparency, increased contrast, or forced colors.
 
 ### Course catalog
 
-Open **Web Development → Projects → Catalog** for the course demos and illustrated GitHub guides. The LightBnB story links to the live PostgreSQL app and covers searching, hosting, booking, and cancellation. **Course Resources** links to the recovered curriculum, instructor notes, and personal bootcamp notes.
+Open **Projects → Catalog** to see all six apps. A project page links to the NUC demo and renders the current README from GitHub each time you open the story. The GitHub link also opens the original file. **Course Resources** links to the recovered curriculum, instructor notes, and personal bootcamp notes.
 
 ### Storybook add-ons
 
-- Open **Docs** under Web Development Projects for the generated story reference.
+- Open **Scheduler components → Button → Docs** for the component’s prop reference.
 - Use **Accessibility** to inspect findings, **Interactions** to replay story actions, and **Tests** in the development sidebar to run browser story tests. The repository’s default accessibility mode reports findings for review.
 - Use the **Themes** toolbar to switch between Standard and High contrast for the course pages. View LightBnB’s reference screenshot in **Design**.
 - Links and Onboarding are configured in [Storybook’s main config](.storybook/main.js). The development server also exposes its Storybook MCP endpoint at `/mcp`.

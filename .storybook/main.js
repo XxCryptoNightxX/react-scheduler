@@ -16,6 +16,11 @@ export default defineMain({
   staticDirs: ['../public'],
   core: { disableTelemetry: true },
   storySorts: [
-    { order: ['Scheduler', ['Button', 'Day List Item', 'Components', 'Appointment'], 'React', 'Web Development', ['Projects', ['Catalog', 'Course Resources', '*']]] },
+    {
+      order: [
+        'Projects', ['Catalog', 'Interview Scheduler', 'Quote Generator', 'TinyApp', 'Tweeter', 'Jungle Rails', 'LightBnB', 'Course Resources'],
+        'Scheduler components', ['Button', 'Day List Item', 'Week Navigation', 'Appointment'],
+      ],
+    },
   ],
 });

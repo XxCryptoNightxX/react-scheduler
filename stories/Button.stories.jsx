@@ -1,8 +1,20 @@
 import React, { useState } from 'react';
+import { ArgTypes, Description, Title } from '@storybook/addon-docs/blocks';
 import { expect } from 'storybook/test';
 import Button from '../src/components/Button.jsx';
 
-export default { title: 'Scheduler/Button', component: Button };
+export default {
+  id: 'scheduler-button',
+  title: 'Scheduler components/Button',
+  component: Button,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: 'Choose the variant that matches the action. Disable actions that cannot run in the current form state.' },
+      page: () => <><Title /><Description /><ArgTypes /></>,
+    },
+  },
+};
 
 export const Base = { args: { children: 'Base' } };
 export const Confirm = { args: { children: 'Confirm', confirm: true } };

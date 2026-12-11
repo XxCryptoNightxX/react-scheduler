@@ -1,109 +1,118 @@
 import React from 'react';
+import { GitHubReadme } from './GitHubReadme.jsx';
 import './WebDevelopmentProjects.css';
 
 const projects = [
   {
-    name: 'TinyApp', description: 'Shorten links, manage them from your account, and see how often they’re visited.',
-    port: 3003, source: 'tinyapp/tree/finish/tinyapp',
+    id: 'interview-scheduler',
+    name: 'Interview Scheduler',
+    description: 'Book or move an interview and track availability across the week.',
+    port: 3002,
+    repository: 'react-scheduler',
   },
   {
-    name: 'Tweeter', description: 'Write short posts and see them in a timeline that persists between visits.',
-    port: 3004, source: 'tweeter', story: 'tweeter',
-    steps: [
-      'Select Show sample posts to see an example feed.',
-      'Select Edit posting profile and enter a display name and handle.',
-      'Type a post. Check how the counter and Post button respond when you exceed 140 characters.',
-      'Publish the post and reload. The author, handle, and post should still appear in the timeline.',
-    ],
+    id: 'quote-generator',
+    name: 'Quote Generator',
+    description: 'Discover quotes, copy them, or save a collection of favorites.',
+    port: 3000,
+    repository: 'quote-generator',
   },
   {
-    name: 'Scheduler', description: 'Book, reschedule, or cancel interviews and see the remaining slots for each day.',
-    port: 3002, source: 'react-scheduler/tree/finish/standalone-app',
+    id: 'tiny-app',
+    name: 'TinyApp',
+    description: 'Shorten a URL, update its destination, and count visits from your dashboard.',
+    port: 3003,
+    repository: 'tinyapp',
   },
   {
-    name: 'Jungle Rails', description: 'Browse the Rails storefront, fill a cart, and place a demo order.',
-    port: 3005, source: 'jungle-rails/tree/finish/jungle', story: 'jungle-rails',
-    steps: [
-      'Browse the catalog, select a category, and open a product.',
-      'Add a product to your cart, then create an account or sign in.',
-      'Place a demo order and check the receipt in your order history.',
-    ],
-    setup: 'The NUC preview uses SQLite and demo checkout. The fork’s README explains how to run PostgreSQL and Stripe sandbox checkout.',
+    id: 'tweeter',
+    name: 'Tweeter',
+    description: 'Publish short posts with a saved profile and see them appear instantly.',
+    port: 3004,
+    repository: 'tweeter',
   },
   {
-    name: 'LightBnB', description: 'Use PostgreSQL to store rental listings, reservations, and reviews.',
-    port: 3007, source: 'LightBnB_WebApp', story: 'light-bnb',
-    steps: [
-      'Search Halifax with a maximum nightly price of $200. The sample result is Harbour House.',
-      'Create an account, choose dates on a listing, and check the reservation in My trips.',
-      'Cancel the reservation and check that the dates become available again.',
-      'Publish a listing from Host a stay and verify it appears in the catalog.',
-    ],
-    setup: 'The GitHub guide walks through the schema, five SQL exercises, and browser integration.',
-    courseResources: true,
+    id: 'jungle-rails',
+    name: 'Jungle Rails',
+    description: 'Browse a storefront, manage a cart, and trace a demo order to its receipt.',
+    port: 3005,
+    repository: 'jungle-rails',
+    branch: 'finish/jungle',
+  },
+  {
+    id: 'light-bnb',
+    name: 'LightBnB',
+    description: 'Find or host a rental, book a stay, and review it after checkout.',
+    port: 3007,
+    repository: 'LightBnB_WebApp',
   },
 ];
 
-export default { title: 'Web Development/Projects', tags: ['autodocs'], parameters: { layout: 'fullscreen' } };
+export default {
+  id: 'web-development-projects',
+  title: 'Projects',
+  parameters: { layout: 'fullscreen' },
+};
 
-function CourseResourcesLink() {
-  return <a href="./?path=/story/web-development-projects--course-resources" target="_top">Course resources</a>;
-}
-
-function ProjectLinks({ project, showGuide = false }) {
-  const { name, port, source, story } = project;
-  return (
-    <div className="course-project-links">
-      {port && (
-        <a href={`http://127.0.0.1:${port}/`} target="_blank" rel="noreferrer" aria-label={`Open ${name} demo`}>Open demo</a>
-      )}
-      <a href={`https://github.com/XxCryptoNightxX/${source}#readme`} target="_blank" rel="noreferrer" aria-label={`Read the ${name} build guide on GitHub`}>GitHub guide</a>
-      {showGuide && story && (
-        <a href={`./?path=/story/web-development-projects--${story}`} target="_top" aria-label={`Open ${name} in Storybook`}>Storybook guide</a>
-      )}
-    </div>
-  );
+function projectStory(id) {
+  return './?path=/story/web-development-projects--' + id;
 }
 
 export const Catalog = () => (
   <main className="course-catalog">
-    <h1>Lighthouse Labs Web Development</h1>
-    <p>Available demos run on the NUC. GitHub links open the project repositories.</p>
-    <CourseResourcesLink />
+    <h1>Project catalog</h1>
+    <p>Choose a project to open its demo and GitHub build guide.</p>
     <ul className="course-projects">
-      {projects.map((project) => (
-        <li className="course-project" key={project.name}>
-          <h2>{project.name}</h2>
-          <p>{project.description}</p>
-          <ProjectLinks project={project} showGuide />
+      {projects.map(({ id, name, description }) => (
+        <li className="course-project" key={id}>
+          <a href={projectStory(id)} target="_top" aria-label={'Open ' + name + ' in Storybook'}>
+            <h2>{name}</h2>
+            <p>{description}</p>
+          </a>
         </li>
       ))}
     </ul>
+    <p><a href={projectStory('course-resources')} target="_top">Lighthouse Labs course resources</a></p>
   </main>
 );
 
-function ProjectGuide({ story }) {
-  const { steps, setup, courseResources, ...project } = projects.find((item) => item.story === story);
+function ProjectGuide({ id }) {
+  const { name, port, repository, branch = 'master' } = projects.find((project) => project.id === id);
+  const source = 'https://github.com/XxCryptoNightxX/' + repository + '/blob/' + branch + '/README.md';
+  const raw = 'https://raw.githubusercontent.com/XxCryptoNightxX/' + repository + '/refs/heads/' + branch + '/README.md';
   return (
     <main className="course-catalog course-guide">
-      <a href="./?path=/story/web-development-projects--catalog" target="_top">All Web Development projects</a>
-      <h1>{project.name}</h1>
-      <p>{project.description}</p>
-      <ProjectLinks project={project} />
-      <h2>Try it on the NUC</h2>
-      <ol>{steps.map((step) => <li key={step}>{step}</li>)}</ol>
-      {setup && <p>{setup}</p>}
-      {courseResources && <p><CourseResourcesLink /></p>}
+      <a href={projectStory('catalog')} target="_top">Back to project catalog</a>
+      <div className="course-project-links">
+        <a href={'http://127.0.0.1:' + port + '/'} target="_blank" rel="noreferrer"
+          aria-label={'Open ' + name + ' demo'}>Open demo on the NUC</a>
+        <a href={source} target="_blank" rel="noreferrer"
+          aria-label={'Read the ' + name + ' build guide on GitHub'}>Open README on GitHub</a>
+      </div>
+      <GitHubReadme key={raw} name={name} source={source} raw={raw} />
     </main>
   );
 }
 
-export const Tweeter = () => <ProjectGuide story="tweeter" />;
-export const JungleRails = () => <ProjectGuide story="jungle-rails" />;
+export const InterviewScheduler = () => <ProjectGuide id="interview-scheduler" />;
+export const QuoteGenerator = () => <ProjectGuide id="quote-generator" />;
+export const TinyApp = { name: 'TinyApp', render: () => <ProjectGuide id="tiny-app" /> };
+export const Tweeter = () => <ProjectGuide id="tweeter" />;
+export const JungleRails = () => <ProjectGuide id="jungle-rails" />;
+export const LightBnb = {
+  name: 'LightBnB',
+  render: () => <ProjectGuide id="light-bnb" />,
+  parameters: {
+    design: {
+      type: 'image',
+      url: 'https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/f95b4dfdb51e4b2a185f0485664d111e3a7c255b/docs/lightbnb-preview.png',
+    },
+  },
+};
 
 export const CourseResources = () => (
   <main className="course-catalog course-guide">
-    <a href="./?path=/story/web-development-projects--catalog" target="_top">All Web Development projects</a>
+    <a href={projectStory('catalog')} target="_top">Back to project catalog</a>
     <h1>Lighthouse Labs course resources</h1>
     <p>The full Compass course for Guillaume’s cohort hasn’t been recovered.</p>
     <ul>
@@ -122,14 +131,3 @@ export const CourseResources = () => (
     </ul>
   </main>
 );
-
-export const LightBnb = {
-  name: 'LightBnB',
-  render: () => <ProjectGuide story="light-bnb" />,
-  parameters: {
-    design: {
-      type: 'image',
-      url: 'https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/f95b4dfdb51e4b2a185f0485664d111e3a7c255b/docs/lightbnb-preview.png',
-    },
-  },
-};

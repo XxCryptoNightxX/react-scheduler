@@ -28,7 +28,8 @@ function AppointmentPreview({ booking, isTimeBooked }) {
 }
 
 export default {
-  title: 'Scheduler/Appointment',
+  id: 'scheduler-appointment',
+  title: 'Scheduler components/Appointment',
   component: Appointment,
   render: AppointmentPreview,
   decorators: [(Story) => <div style={{ maxWidth: 800 }}><Story /></div>],

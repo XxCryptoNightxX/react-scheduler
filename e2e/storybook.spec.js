@@ -17,9 +17,13 @@ test('opens the Storybook manager and switches glass to a solid surface', async 
 test('opens the story navigation', async ({ page, isMobile }) => {
   const response = await page.request.get(`${storybook}/index.json`);
   const { entries } = await response.json();
-  expect(Object.values(entries).slice(0, 5).map((entry) => entry.title)).toEqual(
-    Array(5).fill('Scheduler/Button'),
-  );
+  const published = Object.values(entries);
+  expect(published[0].id).toBe('web-development-projects--catalog');
+  expect(published.filter((entry) => entry.title === 'Projects').map((entry) => entry.name)).toEqual([
+    'Catalog', 'Interview Scheduler', 'Quote Generator', 'TinyApp', 'Tweeter', 'Jungle Rails', 'LightBnB', 'Course Resources',
+  ]);
+  expect(published.map((entry) => entry.title)).not.toContain('React/Projects');
+  expect(published.map((entry) => entry.title)).not.toContain('Scheduler/Components');
   await page.goto(`${storybook}/?path=/story/scheduler-button--base`);
   if (isMobile) await page.getByRole('button', { name: 'Open navigation menu' }).click();
   await expect(page.getByText('Day List Item', { exact: true })).toBeVisible();
@@ -36,14 +40,73 @@ test('runs the appointment validation and rescheduling exercises', async ({ page
   await expect(page.getByRole('article', { name: 'Appointment at 11:00 AM' })).toBeVisible();
 });
 
-test('connects the course catalog to the LightBnB demo and guide', async ({ page }) => {
+test('opens each project from one catalog and loads the full current README', async ({ page }) => {
+  const raw = 'https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/refs/heads/master/README.md';
+  let loads = 0;
+  await page.route(raw, (route) => {
+    const failure = ++loads === 1;
+    return route.fulfill({
+      status: failure ? 503 : 200,
+      headers: { 'access-control-allow-origin': '*' },
+      contentType: 'text/plain',
+      body: failure ? 'Unavailable' : [
+        '# LightBnB',
+        '',
+        '[Build steps](#build-it-step-by-step)',
+        '',
+        '## Build it step by step',
+        '',
+        '1. Start from the official starter.',
+        '2. Add the schema.',
+        '',
+        '![A rental listing](docs/listing.png)',
+        '',
+        '| Field | Purpose |',
+        '| --- | --- |',
+        '| Nightly rate | Price for one night |',
+        '',
+        '<script>window.invalidReadme = true</script>',
+        '',
+        loads === 2 ? 'Finish by testing a booking.' : 'Finish by testing two booking dates.',
+      ].join('\n'),
+    });
+  });
+  await page.route('**/LightBnB_WebApp/refs/heads/master/docs/listing.png', (route) =>
+    route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>' }),
+  );
+
   await page.goto(`${storybook}/?path=/story/web-development-projects--catalog`);
   const canvas = page.frameLocator('#storybook-preview-iframe');
+  await expect(page.getByRole('tab', { name: 'Controls', exact: true })).not.toBeVisible();
+  await expect(canvas.getByRole('link', { name: 'Open Interview Scheduler in Storybook' })).toHaveCount(1);
+  await expect(canvas.getByRole('link', { name: 'Open Quote Generator in Storybook' })).toHaveCount(1);
   await canvas.getByRole('link', { name: 'Open LightBnB in Storybook' }).click();
+  await expect(canvas.getByRole('alert')).toHaveText('The README could not load from GitHub.');
+  await canvas.getByRole('button', { name: 'Retry README' }).click();
   await expect(canvas.getByRole('heading', { name: 'LightBnB', exact: true })).toBeVisible();
   await expect(canvas.getByRole('link', { name: 'Open LightBnB demo' })).toHaveAttribute('href', 'http://127.0.0.1:3007/');
   await expect(canvas.getByRole('link', { name: 'Read the LightBnB build guide on GitHub' }))
-    .toHaveAttribute('href', 'https://github.com/XxCryptoNightxX/LightBnB_WebApp#readme');
-  await canvas.getByRole('link', { name: 'Course resources', exact: true }).click();
+    .toHaveAttribute('href', 'https://github.com/XxCryptoNightxX/LightBnB_WebApp/blob/master/README.md');
+  await expect(canvas.getByRole('link', { name: 'Build steps' })).toHaveAttribute('href', '#user-content-build-it-step-by-step');
+  await expect(canvas.getByRole('heading', { name: 'Build it step by step' })).toHaveAttribute('id', 'user-content-build-it-step-by-step');
+  await expect(canvas.getByRole('cell', { name: 'Price for one night' })).toBeVisible();
+  await expect(canvas.getByRole('img', { name: 'A rental listing' }))
+    .toHaveAttribute('src', 'https://raw.githubusercontent.com/XxCryptoNightxX/LightBnB_WebApp/refs/heads/master/docs/listing.png');
+  await expect(canvas.getByText('Finish by testing a booking.')).toBeVisible();
+  await expect(canvas.locator('article script')).toHaveCount(0);
+  await canvas.getByRole('link', { name: 'Back to project catalog' }).click();
+  await canvas.getByRole('link', { name: 'Lighthouse Labs course resources', exact: true }).click();
   await expect(canvas.getByRole('heading', { name: 'Lighthouse Labs course resources' })).toBeVisible();
+  await canvas.getByRole('link', { name: 'Back to project catalog' }).click();
+  await canvas.getByRole('link', { name: 'Open LightBnB in Storybook' }).click();
+  await expect(canvas.getByText('Finish by testing two booking dates.')).toBeVisible();
+});
+
+test('keeps retired catalog and exercise bookmarks usable', async ({ page }) => {
+  await page.goto(`${storybook}/?path=/story/react-projects--previews`);
+  const canvas = page.frameLocator('#storybook-preview-iframe');
+  await expect(canvas.getByRole('heading', { name: 'Project catalog' })).toBeVisible();
+  await page.goto(`${storybook}/?path=/story/scheduler-components--days`);
+  await canvas.getByRole('button', { name: /Tuesday/ }).click();
+  await expect(canvas.getByRole('button', { name: /Tuesday/ })).toHaveAttribute('aria-pressed', 'true');
 });
