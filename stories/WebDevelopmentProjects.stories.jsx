@@ -22,7 +22,7 @@ const projects = [
   },
   {
     name: 'Jungle Rails', description: 'Browse the Rails storefront, fill a cart, and place a demo order.',
-    port: 3005, source: 'jungle-rails', story: 'jungle-rails',
+    port: 3005, source: 'jungle-rails/tree/finish/jungle', story: 'jungle-rails',
     steps: [
       'Browse the catalog, select a category, and open a product.',
       'Add a product to your cart, then create an account or sign in.',
@@ -32,8 +32,15 @@ const projects = [
   },
   {
     name: 'LightBnB', description: 'Use PostgreSQL to store rental listings, reservations, and reviews.',
-    source: 'LightBnB_WebApp', story: 'light-bnb',
-    status: 'In progress. The live demo is pending.',
+    port: 3007, source: 'LightBnB_WebApp', story: 'light-bnb',
+    steps: [
+      'Search Halifax with a maximum nightly price of $200. The sample result is Harbour House.',
+      'Create an account, choose dates on a listing, and check the reservation in My trips.',
+      'Cancel the reservation and check that the dates become available again.',
+      'Publish a listing from Host a stay and verify it appears in the catalog.',
+    ],
+    setup: 'The GitHub guide walks through the schema, five SQL exercises, and browser integration.',
+    courseResources: true,
   },
 ];
 
@@ -50,7 +57,7 @@ function ProjectLinks({ project, showGuide = false }) {
       {port && (
         <a href={`http://127.0.0.1:${port}/`} target="_blank" rel="noreferrer" aria-label={`Open ${name} demo`}>Open demo</a>
       )}
-      <a href={`https://github.com/XxCryptoNightxX/${source}`} target="_blank" rel="noreferrer" aria-label={`View ${name} on GitHub`}>GitHub</a>
+      <a href={`https://github.com/XxCryptoNightxX/${source}#readme`} target="_blank" rel="noreferrer" aria-label={`Read the ${name} build guide on GitHub`}>GitHub guide</a>
       {showGuide && story && (
         <a href={`./?path=/story/web-development-projects--${story}`} target="_top" aria-label={`Open ${name} in Storybook`}>Storybook guide</a>
       )}
@@ -67,7 +74,7 @@ export const Catalog = () => (
       {projects.map((project) => (
         <li className="course-project" key={project.name}>
           <h2>{project.name}</h2>
-          <p>{project.description}{project.status && <><br />{project.status}</>}</p>
+          <p>{project.description}</p>
           <ProjectLinks project={project} showGuide />
         </li>
       ))}
@@ -76,7 +83,7 @@ export const Catalog = () => (
 );
 
 function ProjectGuide({ story }) {
-  const { steps, setup, ...project } = projects.find((item) => item.story === story);
+  const { steps, setup, courseResources, ...project } = projects.find((item) => item.story === story);
   return (
     <main className="course-catalog course-guide">
       <a href="./?path=/story/web-development-projects--catalog" target="_top">All Web Development projects</a>
@@ -86,6 +93,7 @@ function ProjectGuide({ story }) {
       <h2>Try it on the NUC</h2>
       <ol>{steps.map((step) => <li key={step}>{step}</li>)}</ol>
       {setup && <p>{setup}</p>}
+      {courseResources && <p><CourseResourcesLink /></p>}
     </main>
   );
 }
@@ -117,25 +125,5 @@ export const CourseResources = () => (
 
 export const LightBnb = {
   name: 'LightBnB',
-  render: () => {
-    const project = projects.find(({ story }) => story === 'light-bnb');
-    return (
-      <main className="course-catalog course-guide">
-        <a href="./?path=/story/web-development-projects--catalog" target="_top">All Web Development projects</a>
-        <h1>{project.name}</h1>
-        <p>{project.description}</p>
-        <p>{project.status}</p>
-        <ProjectLinks project={project} />
-        <h2>Assignment resources</h2>
-        <p>The original Compass walkthrough hasn’t been recovered.</p>
-        <ul>
-          <li>
-            <a href="https://github.com/lighthouse-labs/LightBnB_WebApp#readme" target="_blank" rel="noreferrer">Official LightBnB starter README</a>
-            {' '}— explains how the database, Express routes, and jQuery frontend are organized.
-          </li>
-          <li><CourseResourcesLink /></li>
-        </ul>
-      </main>
-    );
-  },
+  render: () => <ProjectGuide story="light-bnb" />,
 };

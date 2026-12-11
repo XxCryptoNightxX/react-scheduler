@@ -35,3 +35,15 @@ test('runs the appointment validation and rescheduling exercises', async ({ page
   await page.getByRole('button', { name: 'Save appointment' }).click();
   await expect(page.getByRole('article', { name: 'Appointment at 11:00 AM' })).toBeVisible();
 });
+
+test('connects the course catalog to the LightBnB demo and guide', async ({ page }) => {
+  await page.goto(`${storybook}/?path=/story/web-development-projects--catalog`);
+  const canvas = page.frameLocator('#storybook-preview-iframe');
+  await canvas.getByRole('link', { name: 'Open LightBnB in Storybook' }).click();
+  await expect(canvas.getByRole('heading', { name: 'LightBnB', exact: true })).toBeVisible();
+  await expect(canvas.getByRole('link', { name: 'Open LightBnB demo' })).toHaveAttribute('href', 'http://127.0.0.1:3007/');
+  await expect(canvas.getByRole('link', { name: 'Read the LightBnB build guide on GitHub' }))
+    .toHaveAttribute('href', 'https://github.com/XxCryptoNightxX/LightBnB_WebApp#readme');
+  await canvas.getByRole('link', { name: 'Course resources', exact: true }).click();
+  await expect(canvas.getByRole('heading', { name: 'Lighthouse Labs course resources' })).toBeVisible();
+});
