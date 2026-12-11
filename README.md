@@ -52,7 +52,13 @@ npm run storybook
 npm run build-storybook
 ```
 
-Storybook contains working previews of buttons, day selection, an interactive booking flow, and a sample booked card. The static output goes to storybook-static. Sample names in the component previews are illustrative; the actual app begins empty.
+Work through the Scheduler stories in this order:
+
+1. **Button** — compare the base, confirm, danger, clickable, and disabled examples from the [official Lighthouse Labs starter](https://github.com/lighthouse-labs/scheduler/blob/master/stories/index.js).
+2. **Day List Item** — compare unselected, selected, full, and clickable days from this repository’s [earlier course work](https://github.com/XxCryptoNightxX/react-scheduler/blob/a7db51538b0d4278c80bb93a37cc17fca0a3fb87/stories/index.js). Try switching days in **Components → Days**.
+3. **Appointment** — start with available and booked slots. Then open the create form, validation error, edit form, reschedule, and cancellation confirmation. These previews use the current Scheduler components and sample data.
+
+The static output goes to `storybook-static`.
 
 ## Production build
 
