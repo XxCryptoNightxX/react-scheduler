@@ -186,6 +186,8 @@ test('opens each project from one catalog and loads the full current README', as
   await canvas.getByRole('link', { name: 'Back to project catalog' }).click();
   await canvas.getByRole('link', { name: 'Lighthouse Labs course resources', exact: true }).click();
   await expect(canvas.getByRole('heading', { name: 'Lighthouse Labs course resources' })).toBeVisible();
+  await expect(canvas.getByRole('link', { name: 'Original Lighthouse Labs Web Development curriculum (PDF)' }))
+    .toHaveAttribute('href', 'https://xxcryptonightxx.github.io/XxCryptoNightxX/resources/lighthouse-labs-web-development-curriculum.pdf');
   await canvas.getByRole('link', { name: 'Back to project catalog' }).click();
   await canvas.getByRole('link', { name: 'Open LightBnB in Storybook' }).click();
   await expect(canvas.getByText('Finish by testing two booking dates.')).toBeVisible();
