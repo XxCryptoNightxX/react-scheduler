@@ -16,6 +16,21 @@ A calmer workspace for planning interviews, with a responsive week selector and 
 No account is needed for the hosted demo. Demo activity is saved in your browser.
 
 The live edition includes the portfolio’s responsive styling and project switcher. These additions are applied by the [portfolio build](https://github.com/XxCryptoNightxX/XxCryptoNightxX/tree/main/demos); a source-only local checkout may look different. The existing setup guide below covers the source application.
+<!-- modernized-screenshots:start -->
+### Modernized demo screenshots
+
+Captured from the live portfolio demo in December 2026 using sample/demo data. Click an image to open the app.
+
+<a href="https://xxcryptonightxx.github.io/XxCryptoNightxX/scheduler/"><img src="docs/modernized-demo-desktop.jpg" width="960" alt="Interview Scheduler desktop workspace with weekly availability and booking controls"></a>
+
+<details>
+<summary>See the mobile layout</summary>
+
+<a href="https://xxcryptonightxx.github.io/XxCryptoNightxX/scheduler/"><img src="docs/modernized-demo-mobile.jpg" width="320" alt="Interview Scheduler mobile appointment cards with a fictional booked interview"></a>
+
+</details>
+<!-- modernized-screenshots:end -->
+
 <!-- modernized-demo:end -->
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-725900?style=flat-square&logo=javascript&logoColor=white) ![React](https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-6248B5?style=flat-square&logo=vite&logoColor=white) ![Storybook](https://img.shields.io/badge/Storybook-C62868?style=flat-square&logo=storybook&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-466900?style=flat-square&logo=vitest&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-286A3C?style=flat-square&logo=playwright&logoColor=white)
