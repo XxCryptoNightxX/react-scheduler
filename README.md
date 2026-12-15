@@ -1,5 +1,23 @@
 # Interview Scheduler
 
+<!-- modernized-demo:start -->
+## Try the modernized live demo
+
+[**Open Interview Scheduler →**](https://xxcryptonightxx.github.io/XxCryptoNightxX/scheduler/) · [All eight demos](https://xxcryptonightxx.github.io/XxCryptoNightxX/) · [Demo source branch](https://github.com/XxCryptoNightxX/react-scheduler/tree/storybook/course-exercises)
+
+A calmer workspace for planning interviews, with a responsive week selector and clear appointment cards.
+
+- Book, edit, reschedule, and cancel one-hour interviews.
+- Jump to a date, check available slots, and export or import a schedule backup.
+- Explore fictional appointments on desktop or mobile; changes stay in your browser.
+
+**Try it:** Open a sample interview, move it to another available time, and reload to check your saved schedule.
+
+No account is needed for the hosted demo. Demo activity is saved in your browser.
+
+The live edition includes the portfolio’s responsive styling and project switcher. These additions are applied by the [portfolio build](https://github.com/XxCryptoNightxX/XxCryptoNightxX/tree/main/demos); a source-only local checkout may look different. The existing setup guide below covers the source application.
+<!-- modernized-demo:end -->
+
 ![JavaScript](https://img.shields.io/badge/JavaScript-725900?style=flat-square&logo=javascript&logoColor=white) ![React](https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-6248B5?style=flat-square&logo=vite&logoColor=white) ![Storybook](https://img.shields.io/badge/Storybook-C62868?style=flat-square&logo=storybook&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-466900?style=flat-square&logo=vitest&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-286A3C?style=flat-square&logo=playwright&logoColor=white)
 
 Book and reschedule one-hour interviews, see which slots are open, and export your schedule as a backup.
