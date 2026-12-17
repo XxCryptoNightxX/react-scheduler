@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import DayList from './DayList.jsx';
 import Appointment from './Appointment/index.jsx';
 import Button from './Button.jsx';
@@ -32,7 +32,7 @@ export default function Application() {
   const [imported, setImported] = useState(null);
   const [importError, setImportError] = useState('');
   const fileInput = useRef(null);
-  const days = Array.from({ length: 7 }, (_, index) => {
+  const days = useMemo(() => Array.from({ length: 7 }, (_, index) => {
     const date = addDays(week, index);
     const key = dateKey(date);
     return {
@@ -41,10 +41,10 @@ export default function Application() {
       dateNumber: date.getDate(),
       spots: TIMES.length - countForDate(schedule.appointments, key),
     };
-  });
+  }), [week, schedule.appointments]);
   const selectedIndex = days.findIndex((day) => day.date === selected);
   const selectedDate = addDays(week, Math.max(0, selectedIndex));
-  const booked = countForDate(schedule.appointments, selected);
+  const booked = selectedIndex < 0 ? 0 : TIMES.length - days[selectedIndex].spots;
   const totalWeek = days.reduce((sum, day) => sum + (TIMES.length - day.spots), 0);
   function showDate(value) {
     const date = parseDate(value);
