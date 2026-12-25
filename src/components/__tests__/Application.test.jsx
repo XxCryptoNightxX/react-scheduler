@@ -125,3 +125,39 @@ test('keeps working when storage is malformed or unwritable', async () => {
   expect(screen.getByRole('alert')).toHaveTextContent('this visit only');
   expect(within(firstSlot()).getByText('Taylor Example')).toBeInTheDocument();
 });
+
+test('opens the earliest imported appointment across weeks after confirmation only', async () => {
+  const user = userEvent.setup();
+  render(<Application />);
+  const booking = { student: 'Earlier imported student', interviewer: 'Demo interviewer', notes: '' };
+  const data = { version: 1, appointments: {
+    '2027-01-12|10:00': { ...booking, student: 'Later imported student' },
+    '2026-12-31|09:00': booking,
+    '2026-12-31|13:00': { ...booking, student: 'Afternoon student' },
+  } };
+  await user.upload(screen.getByLabelText('Import backup file'), new File([JSON.stringify(data)], 'future.json', { type: 'application/json' }));
+  await screen.findByRole('heading', { name: 'Restore 3 appointments?' });
+  expect(screen.getByRole('heading', { name: /Monday November 16/ })).toBeInTheDocument();
+  expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
+  await user.click(screen.getByRole('button', { name: 'Replace with backup' }));
+  expect(screen.getByRole('heading', { name: /Thursday December 31/ })).toBeInTheDocument();
+  expect(screen.getByLabelText('Go to date')).toHaveValue('2026-12-31');
+  expect(within(firstSlot()).getByText('Earlier imported student')).toBeInTheDocument();
+  expect(screen.queryByText('Later imported student')).not.toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('Showing the first appointment on 2026-12-31');
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY))).toEqual(data);
+});
+
+test('restoring an empty backup keeps the selected week and date', async () => {
+  const user = userEvent.setup();
+  render(<Application />);
+  await user.click(screen.getByRole('button', { name: 'Next week' }));
+  const data = { version: 1, appointments: {} };
+  await user.upload(screen.getByLabelText('Import backup file'), new File([JSON.stringify(data)], 'empty.json', { type: 'application/json' }));
+  await screen.findByRole('heading', { name: 'Restore 0 appointments?' });
+  await user.click(screen.getByRole('button', { name: 'Replace with backup' }));
+  expect(screen.getByRole('heading', { name: /Monday November 23/ })).toBeInTheDocument();
+  expect(screen.getByLabelText('Go to date')).toHaveValue('2026-11-23');
+  expect(screen.getByRole('status')).toHaveTextContent('Empty backup restored. Your selected week was kept.');
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY))).toEqual(data);
+});

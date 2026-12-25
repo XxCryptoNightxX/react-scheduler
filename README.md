@@ -1,5 +1,7 @@
 # Interview Scheduler
 
+After you confirm a backup restoration, the scheduler opens the date and week of its earliest appointment. An empty backup clears the appointments while keeping your selected date and week. Selecting a backup file alone still makes no schedule changes.
+
 <!-- modernized-demo:start -->
 ## Try the modernized live demo
 
