@@ -253,7 +253,14 @@ export default function Application({ sampleSchedule }) {
                 onClick={() => {
                   update(imported);
                   setImported(null);
-                  setNotice('Backup restored. Navigate to its dates to see the appointments.');
+                  const firstSlot = Object.keys(imported.appointments).sort()[0];
+                  if (firstSlot) {
+                    const firstDate = firstSlot.split('|')[0];
+                    showDate(firstDate);
+                    setNotice(`Backup restored. Showing the first appointment on ${firstDate}.`);
+                  } else {
+                    setNotice('Empty backup restored. Your selected week was kept.');
+                  }
                 }}
               >
                 Replace with backup

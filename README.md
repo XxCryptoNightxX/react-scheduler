@@ -2,6 +2,8 @@
 
 A complete personal interview planner built with React and Vite. It runs without a backend and starts with an empty schedule.
 
+After you confirm a backup restoration, the scheduler opens the date and week of its earliest appointment. An empty backup clears the appointments while keeping your selected date and week. Selecting a backup file alone still makes no schedule changes.
+
 ## Run locally
 
 Use Node 26 (verified with 26.13.0) and npm 10 or later. The declared engine range also supports Node 22.22.2+ and 24.15+ within those major versions.
